@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dei4753278uqp" path="res://assets/art/building_1.png" id="3_building_1"]
 [ext_resource type="Texture2D" uid="uid://bp5nn2px24pev" path="res://assets/art/building_2.png" id="4_building_2"]
 [ext_resource type="Texture2D" uid="uid://crc4ogpwh7u81" path="res://assets/art/floor_building.png" id="5_6puhn"]
+[ext_resource type="Texture2D" uid="uid://cnm684tiw4a5s" path="res://assets/art/floor_base.png" id="6_floor_base"]
+[ext_resource type="Texture2D" uid="uid://n1u0alp84fud" path="res://assets/art/road.png" id="7_road"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tile"]
 texture = ExtResource("1_tile")
@@ -35,6 +37,16 @@ texture_region_size = Vector2i(128, 84)
 0:0/0/texture_origin = Vector2i(0, -34)
 0:0/0/z_index = 1
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor_base"]
+texture = ExtResource("6_floor_base")
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_road"]
+texture = ExtResource("7_road")
+texture_region_size = Vector2i(128, 64)
+0:0/0 = 0
+
 [resource]
 tile_shape = 1
 tile_layout = 5
@@ -45,3 +57,5 @@ sources/11 = SubResource("TileSetAtlasSource_uk7uv")
 sources/12 = SubResource("TileSetAtlasSource_upjy0")
 sources/13 = SubResource("TileSetAtlasSource_building_1")
 sources/14 = SubResource("TileSetAtlasSource_building_2")
+sources/15 = SubResource("TileSetAtlasSource_floor_base")
+sources/16 = SubResource("TileSetAtlasSource_road")

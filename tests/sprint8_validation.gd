@@ -165,6 +165,24 @@ func _validate_stage_ground(stage: Node) -> void:
 	)
 	var cafe_source := ground.tile_set.get_source(13) as TileSetAtlasSource
 	var hospital_source := ground.tile_set.get_source(14) as TileSetAtlasSource
+	var floor_base_source := ground.tile_set.get_source(15) as TileSetAtlasSource
+	var road_source := ground.tile_set.get_source(16) as TileSetAtlasSource
+	_check(
+		floor_base_source != null and floor_base_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 64),
+		"Floor base atlas region should match one isometric ground tile."
+	)
+	_check(
+		road_source != null and road_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 64),
+		"Road atlas region should match one isometric ground tile."
+	)
+	_check(
+		floor_base_source != null and floor_base_source.texture.get_size() == Vector2(128, 64),
+		"Floor base should import at one isometric ground tile resolution."
+	)
+	_check(
+		road_source != null and road_source.texture.get_size() == Vector2(128, 64),
+		"Road should import at one isometric ground tile resolution."
+	)
 	_check(
 		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 83),
 		"Cafe tile atlas region should preserve the full imported sprite."
