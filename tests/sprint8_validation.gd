@@ -159,6 +159,10 @@ func _validate_stage_ground(stage: Node) -> void:
 	if ground == null:
 		return
 	_check(ground.tile_set.tile_size == Vector2i(128, 64), "Stage ground should use 128 × 64 px isometric tiles.")
+	_check(
+		ground.tile_set.tile_layout == TileSet.TILE_LAYOUT_DIAMOND_DOWN,
+		"Stage ground should use the diamond-down isometric layout."
+	)
 	_check(not ground.get_used_cells().is_empty(), "Stage ground should paint tiles across the map.")
 
 func _validate_tutorial_selection() -> void:

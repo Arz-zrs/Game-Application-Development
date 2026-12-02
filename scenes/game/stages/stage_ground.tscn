@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://b2khcn70r4uio"]
+[gd_scene format=4 uid="uid://b2khcn70r4uio"]
 
 [ext_resource type="TileSet" uid="uid://w6oxgk7slmt2" path="res://resources/stages/stage_ground_tileset.tres" id="1_tileset"]
 [ext_resource type="Script" uid="uid://bwx4ol4rb23av" path="res://scripts/stage/stage_ground.gd" id="2_script"]
 
 [node name="StageGround" type="TileMapLayer" unique_id=984822193]
+tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAP//AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAAAAAAAAAAAAAANAP//AAAAAAAAAAA=")
 tile_set = ExtResource("1_tileset")
 script = ExtResource("2_script")
