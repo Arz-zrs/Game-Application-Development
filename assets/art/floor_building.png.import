@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpwx3s72tmaux"
-path="res://.godot/imported/tile_high_res.png-423bbb3dc8d9609dc83572ca60068f78.ctex"
+uid="uid://crc4ogpwh7u81"
+path="res://.godot/imported/floor_building.png-299abfc1e42841d8d707989faf2acaec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/tile_high_res.png"
-dest_files=["res://.godot/imported/tile_high_res.png-423bbb3dc8d9609dc83572ca60068f78.ctex"]
+source_file="res://assets/art/floor_building.png"
+dest_files=["res://.godot/imported/floor_building.png-299abfc1e42841d8d707989faf2acaec.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=128
 detect_3d/compress_to=1

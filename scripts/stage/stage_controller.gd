@@ -257,7 +257,7 @@ func _start_trash_collector() -> void:
 	active_mini_game.target_count = 8
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
-	add_child(active_mini_game)
+	_add_active_mini_game()
 	mini_game_active = true
 
 func _start_waste_sorting() -> void:
@@ -267,7 +267,7 @@ func _start_waste_sorting() -> void:
 	active_mini_game.max_errors = selected_activity.config.max_errors
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
-	add_child(active_mini_game)
+	_add_active_mini_game()
 	mini_game_active = true
 
 func _start_drain_cleaner() -> void:
@@ -277,7 +277,7 @@ func _start_drain_cleaner() -> void:
 	active_mini_game.target_count = 6
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
-	add_child(active_mini_game)
+	_add_active_mini_game()
 	mini_game_active = true
 
 func _start_river_cleaner() -> void:
@@ -288,7 +288,7 @@ func _start_river_cleaner() -> void:
 	active_mini_game.target_count = 8
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
-	add_child(active_mini_game)
+	_add_active_mini_game()
 	mini_game_active = true
 
 func _start_save_the_water() -> void:
@@ -297,8 +297,12 @@ func _start_save_the_water() -> void:
 	active_mini_game.activity_duration = selected_activity.config.mini_game_duration
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
-	add_child(active_mini_game)
+	_add_active_mini_game()
 	mini_game_active = true
+
+func _add_active_mini_game() -> void:
+	active_mini_game.z_index = 3
+	add_child(active_mini_game)
 
 func _on_real_mini_game_finished(result: int, _remaining_time: float, _correct_actions: int, _errors: int) -> void:
 	var completed_activity = selected_activity

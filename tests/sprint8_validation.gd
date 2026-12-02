@@ -163,7 +163,63 @@ func _validate_stage_ground(stage: Node) -> void:
 		ground.tile_set.tile_layout == TileSet.TILE_LAYOUT_DIAMOND_DOWN,
 		"Stage ground should use the diamond-down isometric layout."
 	)
-	_check(not ground.get_used_cells().is_empty(), "Stage ground should paint tiles across the map.")
+	var cafe_source := ground.tile_set.get_source(13) as TileSetAtlasSource
+	var hospital_source := ground.tile_set.get_source(14) as TileSetAtlasSource
+	_check(
+		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 83),
+		"Cafe tile atlas region should preserve the full imported sprite."
+	)
+	_check(
+		hospital_source != null and hospital_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 84),
+		"Hospital tile atlas region should preserve the full imported sprite."
+	)
+	_check(
+		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -33),
+		"Cafe tile origin should align its baked sidewalk base to the map cell."
+	)
+	_check(
+		hospital_source != null and hospital_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -34),
+		"Hospital tile origin should align its baked sidewalk base to the map cell."
+	)
+	_check(
+		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).z_index == 1,
+		"Cafe tile should render above ground cells."
+	)
+	_check(
+		hospital_source != null and hospital_source.get_tile_data(Vector2i.ZERO, 0).z_index == 1,
+		"Hospital tile should render above ground cells."
+	)
+	var expects_stage_one_layout: bool = (
+		stage.scene_file_path.ends_with("level_0.tscn")
+		or stage.scene_file_path.ends_with("level_1.tscn")
+	)
+	if expects_stage_one_layout:
+		_check(not ground.get_used_cells().is_empty(), "Stage 1 should retain its manually painted map.")
+		_check(_count_ground_source_cells(ground, 13) > 0, "Stage 1 should include painted cafe tiles.")
+		_check(_count_ground_source_cells(ground, 14) > 0, "Stage 1 should include painted hospital tiles.")
+		for ui_path in ["TopHud", "BubbleLayer", "ActivityPopup", "MiniGamePanel", "StageResult"]:
+			var ui_layer := stage.get_node_or_null(ui_path) as CanvasItem
+			_check(ui_layer != null and ui_layer.z_index > 1, "%s should render above building tiles." % ui_path)
+		var tutorial_overlay := stage.get_node_or_null("TutorialOverlay") as CanvasItem
+		if tutorial_overlay != null:
+			_check(tutorial_overlay.z_index > 1, "The tutorial overlay should render above building tiles.")
+		_validate_minigame_draw_order(stage)
+
+func _count_ground_source_cells(ground: TileMapLayer, source_id: int) -> int:
+	var count: int = 0
+	for cell in ground.get_used_cells():
+		if ground.get_cell_source_id(cell) == source_id:
+			count += 1
+	return count
+
+func _validate_minigame_draw_order(stage: Node) -> void:
+	var mini_game_scene := load("res://scenes/game/mini_games/trash_collector/trash_collector.tscn") as PackedScene
+	var mini_game := mini_game_scene.instantiate() as Control
+	stage.set("active_mini_game", mini_game)
+	stage.call("_add_active_mini_game")
+	_check(mini_game.z_index > 2, "Mini-games should render above the Stage HUD and building tiles.")
+	mini_game.queue_free()
+	stage.set("active_mini_game", null)
 
 func _validate_tutorial_selection() -> void:
 	var scene = await _instantiate_scene("res://scenes/menus/level_select_menu/level_select_menu.tscn")
