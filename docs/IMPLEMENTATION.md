@@ -81,6 +81,18 @@ Artist-created final assets should replace programmer placeholders without chang
 - Keep stage and mini-game action dimensions fixed until final art is delivered.
 - Add final audio under `assets/audio/` using the paths declared by `scripts/stage/audio_cues.gd`.
 
+## Asset Size and Resolution
+
+Use the game's 1280 × 720 (16:9) canvas as the layout reference. Full-screen stage and mini-game backgrounds should be 1280 × 720 px.
+
+- Isometric map grid: use a 128 × 64 px logical cell. The current `assets/art/tile_high_res.png` source is 107 × 64 px; keep the TileSet cell size at 128 × 64 px.
+- Larger ground shapes should use exact grid multiples (e.g. 256 × 128 px for 2 × 2 tiles). Props may extend beyond their ground footprint; keep the tile origin/pivot aligned to the bottom center so they sit correctly on the grid.
+- Main stage scenes share the repeating ground layer in `scenes/game/stages/stage_ground.tscn`, using `resources/stages/stage_ground_tileset.tres`; it renders beneath the stage HUD and activity layer.
+- Interactive items, props, and characters: provide transparent images sized to their intended on-screen bounds; use 128 × 128 px for assets displayed around 64 × 64 px.
+- UI icons and stage bubbles: 64 × 64 px icons; 128 × 128 px bubbles.
+- UI panels and buttons: provide 2× raster exports relative to their intended on-screen size, or vector/SVG where practical.
+- For pixel art, export at intended display resolution and use nearest-neighbor filtering. For non-pixel-art raster assets, provide 2× exports for sharp downscaling.
+
 ## Validation
 
 Run the Sprint 8 checks from the project root:

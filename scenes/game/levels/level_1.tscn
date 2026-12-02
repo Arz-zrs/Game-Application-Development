@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccve50drghao5"]
 
 [ext_resource type="Script" uid="uid://d2a8vcimg7l04" path="res://scenes/game/levels/level_1.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://b2khcn70r4uio" path="res://scenes/game/stages/stage_ground.tscn" id="2_ground"]
 
 [node name="Level1" type="Control" unique_id=1468503000]
 layout_mode = 3
@@ -30,6 +31,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.28, 0.29, 0.31, 1)
+
+[node name="StageGround" parent="." unique_id=614024016 instance=ExtResource("2_ground")]
 
 [node name="TopHud" type="HBoxContainer" parent="." unique_id=1419581762]
 layout_mode = 1

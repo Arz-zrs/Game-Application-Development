@@ -64,6 +64,7 @@ func _validate_stage_timers() -> void:
 		tutorial_state.tutorial_read = tutorial_was_read
 		GlobalState.save()
 		return
+	_validate_stage_ground(stage)
 	_check(stage.tutorial_overlay.visible, "Level 0 tutorial should open automatically.")
 	_check(stage.stage_runtime.activities.size() == 3, "Level 0 should reuse Stage 1's activities.")
 	var tutorial_stage_time: float = stage.stage_runtime.stage_remaining
@@ -113,18 +114,21 @@ func _validate_stage_timers() -> void:
 
 	var stage_two = await _instantiate_scene("res://scenes/game/levels/level_2.tscn")
 	if stage_two:
+		_validate_stage_ground(stage_two)
 		_check(stage_two.stage_runtime.activities.size() == 4, "Stage 2 should configure four activity types.")
 		_check(stage_two.stage_runtime.config.stage_duration == 210.0, "Stage 2 should use its configured duration.")
 		await _remove_scene(stage_two)
 
 	var stage_three = await _instantiate_scene("res://scenes/game/levels/level_3.tscn")
 	if stage_three:
+		_validate_stage_ground(stage_three)
 		_check(stage_three.stage_runtime.activities.size() == 5, "Stage 3 should include all five activity types.")
 		_check(stage_three.stage_runtime.config.stage_duration == 240.0, "Stage 3 should use its configured duration.")
 		await _remove_scene(stage_three)
 
 	var main_stage = await _instantiate_scene("res://scenes/game/levels/level_1.tscn")
 	if main_stage:
+		_validate_stage_ground(main_stage)
 		_check(main_stage.get_node_or_null("TutorialOverlay") == null, "Level 1 should not contain the tutorial overlay.")
 		_check(main_stage.stage_runtime.activities.size() == 3, "Level 1 should use the Stage 1 activity configuration.")
 		var main_stage_time: float = main_stage.stage_runtime.stage_remaining
@@ -148,6 +152,14 @@ func _validate_countdown_signals() -> void:
 	timer.tick(1.0)
 	_check(completion_count == 1, "Countdown completion should emit exactly once.")
 	_check(timer.remaining == 0.0, "Countdown should clamp at zero.")
+
+func _validate_stage_ground(stage: Node) -> void:
+	var ground := stage.get_node_or_null("StageGround") as TileMapLayer
+	_check(ground != null, "Main stages should include the shared ground TileMapLayer.")
+	if ground == null:
+		return
+	_check(ground.tile_set.tile_size == Vector2i(128, 64), "Stage ground should use 128 × 64 px isometric tiles.")
+	_check(not ground.get_used_cells().is_empty(), "Stage ground should paint tiles across the map.")
 
 func _validate_tutorial_selection() -> void:
 	var scene = await _instantiate_scene("res://scenes/menus/level_select_menu/level_select_menu.tscn")

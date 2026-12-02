@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/game/levels/level_2.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/game/stages/stage_ground.tscn" id="2_ground"]
 
 [node name="Level2" type="Control"]
 layout_mode = 3
@@ -20,6 +21,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.35, 0.50, 0.36, 1)
+
+[node name="StageGround" parent="." instance=ExtResource("2_ground")]
 
 [node name="TopHud" type="HBoxContainer" parent="."]
 layout_mode = 1
