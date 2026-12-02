@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://co7eg7jiu1brd"]
 
-[ext_resource type="Script" path="res://scenes/game/stages/stage_bonus.gd" id="1_bonus"]
+[ext_resource type="Script" uid="uid://lm55g1r1qyvy" path="res://scenes/game/stages/stage_bonus.gd" id="1_bonus"]
+[ext_resource type="AudioStream" uid="uid://5hfys86qxud6" path="res://assets/audio/music/BGM BONUS.ogg" id="2_qgvk5"]
 
-[node name="StageBonus" type="Control"]
+[node name="StageBonus" type="Control" unique_id=12716176]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +12,22 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bonus")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=478346422]
+stream = ExtResource("2_qgvk5")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Background" type="ColorRect" parent="." unique_id=1824448294]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.20, 0.32, 0.48, 1)
+color = Color(0.2, 0.32, 0.48, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=2069264067]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,33 +39,33 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1014820365]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=222265796]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Balloon Bonus"
 horizontal_alignment = 1
 
-[node name="Hud" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Hud" type="HBoxContainer" parent="Margin/VBox" unique_id=60265279]
 layout_mode = 2
 
-[node name="BonusTimerLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="BonusTimerLabel" type="Label" parent="Margin/VBox/Hud" unique_id=1624555733]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Bonus time: 20"
 
-[node name="BonusPointsLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="BonusPointsLabel" type="Label" parent="Margin/VBox/Hud" unique_id=1768046104]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Bonus: 0"
 horizontal_alignment = 2
 
-[node name="BalloonLayer" type="Control" parent="Margin/VBox"]
+[node name="BalloonLayer" type="Control" parent="Margin/VBox" unique_id=278199690]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3

@@ -167,6 +167,7 @@ func _validate_stage_ground(stage: Node) -> void:
 	var hospital_source := ground.tile_set.get_source(14) as TileSetAtlasSource
 	var floor_base_source := ground.tile_set.get_source(15) as TileSetAtlasSource
 	var road_source := ground.tile_set.get_source(16) as TileSetAtlasSource
+	var road_4_way_source := ground.tile_set.get_source(17) as TileSetAtlasSource
 	_check(
 		floor_base_source != null and floor_base_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 64),
 		"Floor base atlas region should match one isometric ground tile."
@@ -182,6 +183,14 @@ func _validate_stage_ground(stage: Node) -> void:
 	_check(
 		road_source != null and road_source.texture.get_size() == Vector2(128, 64),
 		"Road should import at one isometric ground tile resolution."
+	)
+	_check(
+		road_4_way_source != null and road_4_way_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(256, 128),
+		"Four-way junction should fill a 2 × 2 tile intersection."
+	)
+	_check(
+		road_4_way_source != null and road_4_way_source.texture.get_size() == Vector2(256, 128),
+		"Four-way junction should import at a 2 × 2 tile footprint."
 	)
 	_check(
 		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(256, 167),
