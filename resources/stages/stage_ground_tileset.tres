@@ -25,16 +25,16 @@ texture_region_size = Vector2i(128, 64)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_building_1"]
 texture = ExtResource("3_building_1")
-texture_region_size = Vector2i(128, 83)
+texture_region_size = Vector2i(256, 167)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -33)
+0:0/0/texture_origin = Vector2i(0, -66)
 0:0/0/z_index = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_building_2"]
 texture = ExtResource("4_building_2")
-texture_region_size = Vector2i(128, 84)
+texture_region_size = Vector2i(256, 168)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -34)
+0:0/0/texture_origin = Vector2i(0, -68)
 0:0/0/z_index = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor_base"]

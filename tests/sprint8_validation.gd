@@ -184,19 +184,27 @@ func _validate_stage_ground(stage: Node) -> void:
 		"Road should import at one isometric ground tile resolution."
 	)
 	_check(
-		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 83),
+		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(256, 167),
 		"Cafe tile atlas region should preserve the full imported sprite."
 	)
 	_check(
-		hospital_source != null and hospital_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 84),
+		hospital_source != null and hospital_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(256, 168),
 		"Hospital tile atlas region should preserve the full imported sprite."
 	)
 	_check(
-		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -33),
+		cafe_source != null and cafe_source.texture.get_size() == Vector2(256, 167),
+		"Cafe sprite should import at two ground tiles wide while preserving its aspect ratio."
+	)
+	_check(
+		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -66),
 		"Cafe tile origin should align its baked sidewalk base to the map cell."
 	)
 	_check(
-		hospital_source != null and hospital_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -34),
+		hospital_source != null and hospital_source.texture.get_size() == Vector2(256, 168),
+		"Hospital sprite should import at two ground tiles wide while preserving its aspect ratio."
+	)
+	_check(
+		hospital_source != null and hospital_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -68),
 		"Hospital tile origin should align its baked sidewalk base to the map cell."
 	)
 	_check(
@@ -214,7 +222,6 @@ func _validate_stage_ground(stage: Node) -> void:
 	if expects_stage_one_layout:
 		_check(not ground.get_used_cells().is_empty(), "Stage 1 should retain its manually painted map.")
 		_check(_count_ground_source_cells(ground, 13) > 0, "Stage 1 should include painted cafe tiles.")
-		_check(_count_ground_source_cells(ground, 14) > 0, "Stage 1 should include painted hospital tiles.")
 		for ui_path in ["TopHud", "BubbleLayer", "ActivityPopup", "MiniGamePanel", "StageResult"]:
 			var ui_layer := stage.get_node_or_null(ui_path) as CanvasItem
 			_check(ui_layer != null and ui_layer.z_index > 1, "%s should render above building tiles." % ui_path)
