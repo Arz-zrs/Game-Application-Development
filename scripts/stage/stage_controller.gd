@@ -78,7 +78,7 @@ func _build_stage() -> void:
 	var config = _create_stage_config()
 	var runtime_script: GDScript = load("res://scripts/stage/stage_runtime.gd")
 	stage_runtime = runtime_script.new(config)
-	%StageTitle.text = "Tutorial - Residential Street" if _is_tutorial_level() else config.stage_title
+	%StageTitle.text = "Tutorial - Banjarmasin" if _is_tutorial_level() else config.stage_title
 	activity_popup.hide()
 	mini_game_panel.hide()
 	stage_result.hide()

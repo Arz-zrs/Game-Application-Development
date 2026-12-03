@@ -14,13 +14,13 @@ func create_config(stage_number: int) -> Resource:
 	var activity_types: Array[int] = []
 	match stage_number:
 		1:
-			config.stage_title = "Stage 1 - Residential Street"
+			config.stage_title = "Stage 1 - Banjarmasin"
 			activity_types = [0, 1, 2]
 		2:
-			config.stage_title = "Stage 2 - Public Market"
+			config.stage_title = "Stage 2 - Banjarbaru"
 			activity_types = [0, 1, 2, 3]
 		3:
-			config.stage_title = "Stage 3 - Polluted River"
+			config.stage_title = "Stage 3 - Barabai"
 			activity_types = [0, 1, 2, 3, 4]
 
 	var positions: Array[Vector2] = [
