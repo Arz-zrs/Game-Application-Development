@@ -591,3 +591,12 @@ func _validate_scene_loads() -> void:
 	for path in scene_paths:
 		var packed_scene: PackedScene = load(path)
 		_check(packed_scene != null, "Scene should load: %s" % path)
+	var bonus_scene := load("res://scenes/game/stages/stage_bonus.tscn") as PackedScene
+	if bonus_scene:
+		var bonus_instance := bonus_scene.instantiate()
+		var bonus_background := bonus_instance.get_node("Background") as CanvasItem
+		_check(
+			bonus_background.z_index > 1 and not bonus_background.z_as_relative,
+			"Bonus background should draw above the building tiles."
+		)
+		bonus_instance.free()
