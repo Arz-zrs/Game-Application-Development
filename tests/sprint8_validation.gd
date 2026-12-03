@@ -7,6 +7,7 @@ var captured_actions: int = -1
 var captured_errors: int = -1
 var warning_count: int = 0
 var completion_count: int = 0
+var captured_level_path: String = ""
 
 func _initialize() -> void:
 	call_deferred("_run_validation")
@@ -46,6 +47,9 @@ func _capture_warning() -> void:
 
 func _capture_completion() -> void:
 	completion_count += 1
+
+func _capture_level_changed(level_path: String) -> void:
+	captured_level_path = level_path
 
 func _reset_capture() -> void:
 	captured_result = -1
@@ -89,6 +93,17 @@ func _validate_stage_timers() -> void:
 	stage.call("_on_tutorial_skip_pressed")
 	_check(not stage.tutorial_overlay.visible, "Skip should close the tutorial.")
 	_check(stage.level_state.tutorial_read, "Skipping should mark the tutorial as read.")
+	captured_level_path = ""
+	stage.level_changed.connect(_capture_level_changed)
+	var skip_tutorial_button: Button = stage.get_node("SkipTutorialButton")
+	_check(skip_tutorial_button.text == "Skip Tutorial", "Level 0 button should identify its skip action.")
+	_check(skip_tutorial_button.z_index > stage.tutorial_overlay.z_index, "Skip Tutorial should remain visible above the tutorial overlay.")
+	skip_tutorial_button.pressed.emit()
+	_check(stage.skip_tutorial_confirmation.visible, "Skip Tutorial should ask for confirmation.")
+	_check(captured_level_path.is_empty(), "Skip Tutorial should wait for confirmation before transitioning.")
+	stage.skip_tutorial_confirmation.confirmed.emit()
+	_check(captured_level_path == "res://scenes/game/levels/level_1.tscn", "Skip Tutorial should transition to Level 1.")
+	_check(stage.level_state.tutorial_read, "Skipping Level 0 should mark its tutorial as read.")
 	stage.level_state.tutorial_read = tutorial_was_read
 	GlobalState.save()
 	stage.bubble_spawn_remaining = 100.0

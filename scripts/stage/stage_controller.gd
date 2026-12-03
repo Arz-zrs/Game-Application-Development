@@ -25,6 +25,7 @@ var bubble_buttons: Dictionary = {}
 @onready var tutorial_step_label: Label = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/TutorialStepLabel")
 @onready var tutorial_previous_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialPreviousButton")
 @onready var tutorial_next_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialNextButton")
+@onready var skip_tutorial_confirmation: ConfirmationDialog = get_node_or_null("SkipTutorialConfirmation")
 
 var mini_game_remaining: float = 0.0
 var mini_game_active: bool = false
@@ -56,7 +57,7 @@ const TUTORIAL_STEPS: Array[Dictionary] = [
 	},
 	{
 		"title": "Ready to Clean?",
-		"body": "This tutorial uses the Stage 1 map and its real activities. After you begin, select the Trash Collector bubble to try your first activity. You can reopen this guide from the Guide button.",
+		"body": "This tutorial uses the Stage 1 map and its real activities. After you begin, select the Trash Collector bubble to try your first activity. Use Skip Tutorial to go straight to Level 1.",
 	},
 ]
 
@@ -145,8 +146,15 @@ func _update_tutorial() -> void:
 	tutorial_previous_button.visible = tutorial_step > 0
 	tutorial_next_button.text = "Begin Stage" if tutorial_step == TUTORIAL_STEPS.size() - 1 else "Next"
 
-func _on_tutorial_button_pressed() -> void:
-	_open_tutorial()
+func _on_skip_tutorial_pressed() -> void:
+	if skip_tutorial_confirmation:
+		skip_tutorial_confirmation.popup_centered()
+
+func _on_skip_tutorial_confirmed() -> void:
+	if level_state:
+		level_state.tutorial_read = true
+		GlobalState.save()
+	level_changed.emit("res://scenes/game/levels/level_1.tscn")
 
 func _on_tutorial_previous_pressed() -> void:
 	if tutorial_step <= 0:
