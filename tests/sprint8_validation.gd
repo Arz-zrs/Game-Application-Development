@@ -581,10 +581,23 @@ func _validate_drain_cleaner() -> void:
 		return
 	var initial_clogs: Array = scene.get_node("%DrainItems").get_children()
 	_check(
-		scene.target_count >= 10 and scene.target_count <= 18,
+		scene.target_count >= 8 and scene.target_count <= 24,
 		"Drain Cleaner should randomly choose a count in its configured default range."
 	)
 	_check(initial_clogs.size() == scene.target_count, "Drain Cleaner should spawn its selected random count.")
+	var channel_rect: Rect2 = scene.call("_get_drain_channel_rect")
+	var row_counts: Dictionary = {}
+	for initial_clog in initial_clogs:
+		var row_y: float = initial_clog.position.y
+		row_counts[row_y] = int(row_counts.get(row_y, 0)) + 1
+		_check(
+			initial_clog.position.x >= channel_rect.position.x
+			and initial_clog.position.x + initial_clog.size.x <= channel_rect.end.x,
+			"Drain Cleaner clogs should fit inside the drain width."
+		)
+	for count in row_counts.values():
+		_check(count <= 8, "Drain Cleaner should use eight columns or fewer per row.")
+	_check(row_counts.values().has(8), "Drain Cleaner should fill eight columns before starting another row.")
 	scene.minimum_clog_count = 1
 	scene.maximum_clog_count = 1
 	scene.call("_spawn_clogs")
@@ -613,6 +626,28 @@ func _validate_river_cleaner() -> void:
 		return
 	scene.target_count = 1
 	scene.mini_game_finished.connect(_capture_mini_game_result)
+	var water_player: AudioStreamPlayer = scene.running_water_player
+	_check(is_instance_valid(water_player) and water_player.playing, "River Cleaner should start its water ambience.")
+	var river_layer: Control = scene.get_node("%RiverLayer")
+	var collector: Control = scene.get_node("%Collector")
+	var return_button: Button = scene.get_node("Margin/VBox/ReturnButton")
+	var river_lanes: Array[Rect2] = scene.call("_get_river_lane_rects")
+	_check(river_lanes.size() == 3, "River Cleaner should define all three example river columns.")
+	_check(
+		is_equal_approx(
+			collector.global_position.y + collector.size.y,
+			return_button.global_position.y - 8.0
+		),
+		"River Cleaner collector should sit just above the stage return button."
+	)
+	_check(
+		is_equal_approx(scene.call("_get_collector_x_bounds").x, 0.0)
+		and is_equal_approx(
+			scene.call("_get_collector_x_bounds").y,
+			river_layer.size.x - collector.size.x
+		),
+		"River Cleaner collector should move freely across the playable width."
+	)
 	scene.call("_spawn_waste")
 	var spawned_waste: TextureRect
 	for child in scene.get_node("%RiverLayer").get_children():
@@ -621,6 +656,19 @@ func _validate_river_cleaner() -> void:
 			break
 	_check(spawned_waste != null and spawned_waste.texture != null, "River Cleaner waste should use supplied art.")
 	if is_instance_valid(spawned_waste):
+		var spawned_on_river: bool = false
+		for river_lane in river_lanes:
+			if (
+				spawned_waste.position.x >= river_lane.position.x
+				and spawned_waste.position.x + spawned_waste.size.x <= river_lane.end.x
+			):
+				spawned_on_river = true
+				break
+		_check(
+			spawned_on_river,
+			"River Cleaner trash should spawn only in the three river columns: %s (%s) in %s"
+			% [spawned_waste.position, spawned_waste.size, river_lanes]
+		)
 		spawned_waste.free()
 	var waste := ColorRect.new()
 	waste.name = "Waste"
@@ -631,6 +679,7 @@ func _validate_river_cleaner() -> void:
 	scene.call("_move_waste", 0.01)
 	_check(captured_result == 2, "Catching the river target should resolve as AWESOME.")
 	_check(captured_actions == 1, "River Cleaner should report caught target count.")
+	_check(not water_player.playing, "River Cleaner should stop its water ambience when it finishes.")
 	await _remove_scene(scene)
 
 	_reset_capture()
@@ -653,6 +702,7 @@ func _validate_river_cleaner() -> void:
 	var avoided_decoy_scene = await _instantiate_scene("res://scenes/game/mini_games/river_cleaner/river_cleaner.tscn")
 	if avoided_decoy_scene == null:
 		return
+	var exiting_water_player: AudioStreamPlayer = avoided_decoy_scene.running_water_player
 	var avoided_decoy := ColorRect.new()
 	avoided_decoy.name = "Waste"
 	avoided_decoy.size = Vector2(28, 28)
@@ -663,6 +713,10 @@ func _validate_river_cleaner() -> void:
 	_check(avoided_decoy_scene.error_count == 0, "Letting a river decoy pass should not add an error.")
 	_check(not avoided_decoy_scene.finished, "Avoiding a river decoy should not fail the mini-game.")
 	await _remove_scene(avoided_decoy_scene)
+	_check(
+		not is_instance_valid(exiting_water_player) or not exiting_water_player.playing,
+		"River Cleaner should stop its water ambience when the scene exits."
+	)
 
 	var missed_target_scene = await _instantiate_scene("res://scenes/game/mini_games/river_cleaner/river_cleaner.tscn")
 	if missed_target_scene == null:

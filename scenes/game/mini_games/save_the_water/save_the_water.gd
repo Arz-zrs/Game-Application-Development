@@ -13,7 +13,7 @@ const SOURCE_TEXTURE: Texture2D = preload("res://assets/art/Mini_Games/Asset/Sou
 const TARGET_TEXTURE: Texture2D = preload("res://assets/art/Mini_Games/Asset/Target_Water_MiniGames5.png")
 const TICK_SOUND: AudioStream = preload("res://assets/audio/sfx/clock_ticking_short_02.wav")
 const PIPE_TURN_SOUND: AudioStream = preload("res://assets/audio/sfx/minigame_05/pipe_turn.wav")
-const RUNNING_WATER_SOUND: AudioStream = preload("res://assets/audio/sfx/running_water.ogg")
+const WIN_SOUND: AudioStream = preload("res://assets/audio/sfx/win.wav")
 const FAIL_SOUND: AudioStream = preload("res://assets/audio/sfx/failed.wav")
 
 @onready var timer_label: Label = %PipeTimerLabel
@@ -213,7 +213,7 @@ func _finish(success: bool) -> void:
 	if finished:
 		return
 	finished = true
-	MiniGameAudio.play(self, RUNNING_WATER_SOUND if success else FAIL_SOUND)
+	MiniGameAudio.play(self, WIN_SOUND if success else FAIL_SOUND)
 	var result: int = 0
 	if success:
 		var resolver: GDScript = load("res://scripts/scoring/score_resolver.gd")

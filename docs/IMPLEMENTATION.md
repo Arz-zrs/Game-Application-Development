@@ -82,7 +82,9 @@ Artist-created final assets should replace programmer placeholders without chang
 - Keep stage and mini-game action dimensions fixed until final art is delivered.
 - Preserve the supplied mini-game backgrounds while adding their interactive art from `assets/art/Mini_Games/Asset/`.
 - Reuse minigame SFX from `assets/audio/sfx/` through `scripts/mini_games/mini_game_audio.gd`; keep stage-wide audio cues separate.
-- Trash Collector and Drain Cleaner choose a random spawn count from their exported minimum/maximum settings (8–14 and 10–18 by default).
+- Stop River Cleaner water ambience when its minigame finishes or exits; keep result sounds as short one-shots.
+- Trash Collector and Drain Cleaner choose a random spawn count from their exported minimum/maximum settings (8–14 and 8–24 by default).
+- Drain Cleaner arranges clogs in up to eight centered columns sized to the drain channel. River Cleaner spawns trash across all three river lanes shown in its example art, with free horizontal collector movement and the bin above the return button.
 
 ## Asset Size and Resolution
 
