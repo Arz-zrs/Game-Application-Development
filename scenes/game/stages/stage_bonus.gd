@@ -4,6 +4,7 @@ signal bonus_finished(total_bonus: int)
 
 @export var bonus_duration: float = 20.0
 @export var balloon_points: int = 25
+@export_range(0.1, 30.0, 0.1) var balloon_lifetime: float = 4.0
 
 @onready var timer_label: Label = %BonusTimerLabel
 @onready var points_label: Label = %BonusPointsLabel
@@ -42,6 +43,12 @@ func _spawn_balloon() -> void:
 	)
 	balloon.pressed.connect(_pop_balloon.bind(balloon))
 	balloon_layer.add_child(balloon)
+	var lifetime_timer := Timer.new()
+	lifetime_timer.name = "LifetimeTimer"
+	lifetime_timer.one_shot = true
+	lifetime_timer.timeout.connect(balloon.queue_free)
+	balloon.add_child(lifetime_timer)
+	lifetime_timer.start(balloon_lifetime)
 
 func _pop_balloon(balloon: Button) -> void:
 	if finished:

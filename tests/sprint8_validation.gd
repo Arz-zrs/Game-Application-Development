@@ -23,6 +23,7 @@ func _run_validation() -> void:
 	await _validate_drain_cleaner()
 	await _validate_river_cleaner()
 	await _validate_pipe_puzzle()
+	await _validate_bonus_balloon_lifetime()
 	await _validate_scene_loads()
 	if failures == 0:
 		print("Sprint 8 validation passed")
@@ -571,6 +572,24 @@ func _validate_pipe_puzzle() -> void:
 	_check(scene.call("_has_source_destination_path"), "Correct pipe orientations should connect source to destination.")
 	scene.call("_finish", true)
 	_check(captured_result == 2, "Completing the pipe path quickly should resolve as AWESOME.")
+	await _remove_scene(scene)
+
+func _validate_bonus_balloon_lifetime() -> void:
+	var scene = await _instantiate_scene("res://scenes/game/stages/stage_bonus.tscn")
+	if scene == null:
+		return
+	scene.balloon_lifetime = 0.1
+	scene.spawn_remaining = 100.0
+	for existing_balloon in scene.get_node("%BalloonLayer").get_children():
+		existing_balloon.queue_free()
+	await process_frame
+	scene.call("_spawn_balloon")
+	var balloon: Button = scene.get_node("%BalloonLayer").get_child(0)
+	_check(is_equal_approx(balloon.get_node("LifetimeTimer").wait_time, 0.1), "Spawned balloons should use the configured lifetime.")
+	await create_timer(0.2).timeout
+	await process_frame
+	_check(scene.get_node("%BalloonLayer").get_child_count() == 0, "Expired balloons should despawn.")
+	_check(scene.bonus_points == 0, "Expired balloons should not award bonus points.")
 	await _remove_scene(scene)
 
 func _validate_scene_loads() -> void:
