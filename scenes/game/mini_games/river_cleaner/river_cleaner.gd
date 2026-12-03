@@ -91,10 +91,12 @@ func _move_waste(delta: float) -> void:
 				if error_count >= max_errors:
 					_finish(false)
 		elif waste.position.y > river_layer.size.y:
+			var is_target: bool = waste.get_meta("target", true)
 			waste.queue_free()
-			error_count += 1
-			if error_count >= max_errors:
-				_finish(false)
+			if is_target:
+				error_count += 1
+				if error_count >= max_errors:
+					_finish(false)
 
 func _update_hud() -> void:
 	progress_label.text = "Caught: %d / %d" % [caught_count, target_count]

@@ -516,6 +516,33 @@ func _validate_river_cleaner() -> void:
 	_check(captured_errors == 1, "River Cleaner should report decoy errors.")
 	await _remove_scene(error_scene)
 
+	var avoided_decoy_scene = await _instantiate_scene("res://scenes/game/mini_games/river_cleaner/river_cleaner.tscn")
+	if avoided_decoy_scene == null:
+		return
+	var avoided_decoy := ColorRect.new()
+	avoided_decoy.name = "Waste"
+	avoided_decoy.size = Vector2(28, 28)
+	avoided_decoy.position = Vector2(0, avoided_decoy_scene.get_node("%RiverLayer").size.y + 1.0)
+	avoided_decoy.set_meta("target", false)
+	avoided_decoy_scene.get_node("%RiverLayer").add_child(avoided_decoy)
+	avoided_decoy_scene.call("_move_waste", 0.0)
+	_check(avoided_decoy_scene.error_count == 0, "Letting a river decoy pass should not add an error.")
+	_check(not avoided_decoy_scene.finished, "Avoiding a river decoy should not fail the mini-game.")
+	await _remove_scene(avoided_decoy_scene)
+
+	var missed_target_scene = await _instantiate_scene("res://scenes/game/mini_games/river_cleaner/river_cleaner.tscn")
+	if missed_target_scene == null:
+		return
+	var missed_target := ColorRect.new()
+	missed_target.name = "Waste"
+	missed_target.size = Vector2(28, 28)
+	missed_target.position = Vector2(0, missed_target_scene.get_node("%RiverLayer").size.y + 1.0)
+	missed_target.set_meta("target", true)
+	missed_target_scene.get_node("%RiverLayer").add_child(missed_target)
+	missed_target_scene.call("_move_waste", 0.0)
+	_check(missed_target_scene.error_count == 1, "Letting collectible waste pass should add an error.")
+	await _remove_scene(missed_target_scene)
+
 func _validate_pipe_puzzle() -> void:
 	_reset_capture()
 	var scene = await _instantiate_scene("res://scenes/game/mini_games/save_the_water/save_the_water.tscn")

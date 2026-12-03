@@ -188,6 +188,7 @@ func _spawn_next_bubble() -> void:
 func _create_bubble(activity) -> void:
 	var button := Button.new()
 	button.text = "!"
+	button.z_index = 3
 	button.tooltip_text = activity.config.title
 	button.custom_minimum_size = Vector2(52, 52)
 	button.position = activity.config.map_position * bubble_layer.size - button.custom_minimum_size * 0.5

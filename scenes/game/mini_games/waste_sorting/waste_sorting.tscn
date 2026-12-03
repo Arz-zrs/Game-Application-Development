@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c80cj0pm7ian0"]
 
-[ext_resource type="Script" path="res://scenes/game/mini_games/waste_sorting/waste_sorting.gd" id="1_sorting"]
+[ext_resource type="Script" uid="uid://dc2uw0c0sfb5o" path="res://scenes/game/mini_games/waste_sorting/waste_sorting.gd" id="1_sorting"]
 
-[node name="WasteSorting" type="Control"]
+[node name="WasteSorting" type="Control" unique_id=743194002]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_sorting")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1890099732]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.16, 0.22, 0.28, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1202881589]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,88 +32,87 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=635359299]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=868446738]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Waste Sorting"
 horizontal_alignment = 1
 
-[node name="Hud" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Hud" type="HBoxContainer" parent="Margin/VBox" unique_id=1128254741]
 layout_mode = 2
 
-[node name="SortingTimerLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="SortingTimerLabel" type="Label" parent="Margin/VBox/Hud" unique_id=605270622]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mini-game time: 40"
 
-[node name="SortingProgressLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="SortingProgressLabel" type="Label" parent="Margin/VBox/Hud" unique_id=1262946940]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Sorted: 0 / 8"
 
-[node name="SortingErrorLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="SortingErrorLabel" type="Label" parent="Margin/VBox/Hud" unique_id=548139488]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Errors: 0 / 3"
 horizontal_alignment = 2
 
-[node name="Content" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Content" type="HBoxContainer" parent="Margin/VBox" unique_id=588782923]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 24
 
-[node name="WasteItems" type="VBoxContainer" parent="Margin/VBox/Content"]
+[node name="WasteItems" type="VBoxContainer" parent="Margin/VBox/Content" unique_id=2059401083]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Bins" type="VBoxContainer" parent="Margin/VBox/Content"]
+[node name="Bins" type="VBoxContainer" parent="Margin/VBox/Content" unique_id=2117683716]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="OrganicBin" type="Button" parent="Margin/VBox/Content/Bins"]
+[node name="OrganicBin" type="Button" parent="Margin/VBox/Content/Bins" unique_id=1338823122]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Organic Bin"
 
-[node name="PlasticBin" type="Button" parent="Margin/VBox/Content/Bins"]
+[node name="PlasticBin" type="Button" parent="Margin/VBox/Content/Bins" unique_id=1433840664]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Plastic Bin"
 
-[node name="PaperBin" type="Button" parent="Margin/VBox/Content/Bins"]
+[node name="PaperBin" type="Button" parent="Margin/VBox/Content/Bins" unique_id=801462421]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Paper Bin"
 
-[node name="HazardousBin" type="Button" parent="Margin/VBox/Content/Bins"]
+[node name="HazardousBin" type="Button" parent="Margin/VBox/Content/Bins" unique_id=146991833]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Hazardous Bin"
 
-[node name="SortingResultLabel" type="Label" parent="Margin/VBox"]
+[node name="SortingResultLabel" type="Label" parent="Margin/VBox" unique_id=2107759566]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 
-[node name="ReturnButton" type="Button" parent="Margin/VBox"]
+[node name="ReturnButton" type="Button" parent="Margin/VBox" unique_id=1954130777]
 layout_mode = 2
 text = "Return to Stage"
 
-[connection signal="pressed" from="Margin/VBox/Content/Bins/OrganicBin" to="." method="_on_bin_pressed" binds=[0]]
-[connection signal="pressed" from="Margin/VBox/Content/Bins/PlasticBin" to="." method="_on_bin_pressed" binds=[1]]
-[connection signal="pressed" from="Margin/VBox/Content/Bins/PaperBin" to="." method="_on_bin_pressed" binds=[2]]
-[connection signal="pressed" from="Margin/VBox/Content/Bins/HazardousBin" to="." method="_on_bin_pressed" binds=[3]]
+[connection signal="pressed" from="Margin/VBox/Content/Bins/OrganicBin" to="." method="_on_bin_pressed" binds= [0]]
+[connection signal="pressed" from="Margin/VBox/Content/Bins/PlasticBin" to="." method="_on_bin_pressed" binds= [1]]
+[connection signal="pressed" from="Margin/VBox/Content/Bins/PaperBin" to="." method="_on_bin_pressed" binds= [2]]
+[connection signal="pressed" from="Margin/VBox/Content/Bins/HazardousBin" to="." method="_on_bin_pressed" binds= [3]]
 [connection signal="pressed" from="Margin/VBox/ReturnButton" to="." method="_on_return_pressed"]

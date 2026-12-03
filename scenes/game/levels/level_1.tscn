@@ -82,7 +82,7 @@ mouse_filter = 1
 [node name="ActivityPopup" type="PanelContainer" parent="." unique_id=1081278553]
 unique_name_in_owner = true
 visible = false
-z_index = 2
+z_index = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -143,7 +143,7 @@ text = "Start"
 [node name="MiniGamePanel" type="PanelContainer" parent="." unique_id=72278534]
 unique_name_in_owner = true
 visible = false
-z_index = 2
+z_index = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -204,7 +204,7 @@ text = "Finish Placeholder"
 [node name="StageResult" type="PanelContainer" parent="." unique_id=1071150942]
 unique_name_in_owner = true
 visible = false
-z_index = 2
+z_index = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
