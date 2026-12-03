@@ -1,7 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://w6oxgk7slmt2"]
 
 [ext_resource type="Texture2D" uid="uid://6p0yobflw5mg" path="res://assets/art/tile_original_size.png" id="1_tile"]
-[ext_resource type="Texture2D" uid="uid://fjfxjsoqh7t3" path="res://assets/art/floor_grass.png" id="2_ick0k"]
 [ext_resource type="Texture2D" uid="uid://csiqml0umk01x" path="res://assets/art/building_1.png" id="3_building_1"]
 [ext_resource type="Texture2D" uid="uid://qi6ua5mhtgr2" path="res://assets/art/water.png" id="3_x63bo"]
 [ext_resource type="Texture2D" uid="uid://cysilcklbtre8" path="res://assets/art/building_2.png" id="4_building_2"]
@@ -37,11 +36,6 @@ texture_region_size = Vector2i(128, 64)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wgis"]
 texture = ExtResource("3_x63bo")
-texture_region_size = Vector2i(128, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uk7uv"]
-texture = ExtResource("2_ick0k")
 texture_region_size = Vector2i(128, 64)
 0:0/0 = 0
 
@@ -144,11 +138,6 @@ texture = ExtResource("6_floor_base")
 texture_region_size = Vector2i(128, 64)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3cst7"]
-texture = ExtResource("5_6puhn")
-texture_region_size = Vector2i(128, 64)
-0:0/0 = 0
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cpsa3"]
 texture = ExtResource("12_lh6f1")
 texture_region_size = Vector2i(128, 64)
@@ -175,7 +164,6 @@ tile_layout = 5
 tile_offset_axis = 1
 tile_size = Vector2i(128, 64)
 sources/0 = SubResource("TileSetAtlasSource_tile")
-sources/11 = SubResource("TileSetAtlasSource_uk7uv")
 sources/12 = SubResource("TileSetAtlasSource_upjy0")
 sources/13 = SubResource("TileSetAtlasSource_building_1")
 sources/14 = SubResource("TileSetAtlasSource_building_2")
@@ -190,7 +178,6 @@ sources/1 = SubResource("TileSetAtlasSource_6puhn")
 sources/2 = SubResource("TileSetAtlasSource_ucmat")
 sources/3 = SubResource("TileSetAtlasSource_sq3fr")
 sources/4 = SubResource("TileSetAtlasSource_86jxy")
-sources/5 = SubResource("TileSetAtlasSource_3cst7")
 sources/6 = SubResource("TileSetAtlasSource_cpsa3")
 sources/7 = SubResource("TileSetAtlasSource_6ebka")
 sources/8 = SubResource("TileSetAtlasSource_ggda6")
