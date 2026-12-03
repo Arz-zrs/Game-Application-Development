@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c80cj0pm7ian0"]
 
 [ext_resource type="Script" uid="uid://dc2uw0c0sfb5o" path="res://scenes/game/mini_games/waste_sorting/waste_sorting.gd" id="1_sorting"]
+[ext_resource type="Texture2D" uid="uid://b6lpm8mhhgk6f" path="res://assets/art/Mini_Games/Mini Games 2/Background.png" id="2_tanfc"]
 
 [node name="WasteSorting" type="Control" unique_id=743194002]
 layout_mode = 3
@@ -11,14 +12,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_sorting")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1890099732]
+[node name="Background" type="TextureRect" parent="." unique_id=497373279]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.16, 0.22, 0.28, 1)
+texture = ExtResource("2_tanfc")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1202881589]
 layout_mode = 1

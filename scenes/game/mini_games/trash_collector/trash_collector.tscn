@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bponkevvli1hn"]
 
-[ext_resource type="Script" path="res://scenes/game/mini_games/trash_collector/trash_collector.gd" id="1_trash"]
+[ext_resource type="Script" uid="uid://b4ibrt7xfkl7i" path="res://scenes/game/mini_games/trash_collector/trash_collector.gd" id="1_trash"]
+[ext_resource type="Texture2D" uid="uid://ce4n633tnof2b" path="res://assets/art/Mini_Games/Mini Games 1/Background .png" id="2_e1i8r"]
 
-[node name="TrashCollector" type="Control"]
+[node name="TrashCollector" type="Control" unique_id=277855652]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +12,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_trash")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1809830432]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.12, 0.25, 0.18, 1)
+texture = ExtResource("2_e1i8r")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1827710588]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,44 +33,43 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=118907738]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1462010545]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Trash Collector"
 horizontal_alignment = 1
 
-[node name="Hud" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Hud" type="HBoxContainer" parent="Margin/VBox" unique_id=485576265]
 layout_mode = 2
 
-[node name="TimerLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="TimerLabel" type="Label" parent="Margin/VBox/Hud" unique_id=677423913]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mini-game time: 35"
 
-[node name="ProgressLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="ProgressLabel" type="Label" parent="Margin/VBox/Hud" unique_id=350617358]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Collected: 0 / 8"
 horizontal_alignment = 2
 
-[node name="ItemsLayer" type="Control" parent="Margin/VBox"]
+[node name="ItemsLayer" type="Control" parent="Margin/VBox" unique_id=1498697509]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ResultLabel" type="Label" parent="Margin/VBox"]
+[node name="ResultLabel" type="Label" parent="Margin/VBox" unique_id=2042764873]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 
-[node name="ReturnButton" type="Button" parent="Margin/VBox"]
+[node name="ReturnButton" type="Button" parent="Margin/VBox" unique_id=385681030]
 layout_mode = 2
 text = "Return to Stage"
 

@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbrm6pvf7r3vi"]
 
-[ext_resource type="Script" path="res://scenes/game/mini_games/save_the_water/save_the_water.gd" id="1_pipe"]
+[ext_resource type="Script" uid="uid://bcapptuipgpy3" path="res://scenes/game/mini_games/save_the_water/save_the_water.gd" id="1_pipe"]
+[ext_resource type="Texture2D" uid="uid://8f5c6yptmali" path="res://assets/art/Mini_Games/Mini Games 5/Background.png" id="2_xbjdd"]
 
-[node name="SaveTheWater" type="Control"]
+[node name="SaveTheWater" type="Control" unique_id=371061580]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +12,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pipe")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1279426435]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.10, 0.28, 0.32, 1)
+texture = ExtResource("2_xbjdd")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1205874961]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,36 +33,35 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1140858407]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1027994715]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Save the Water"
 horizontal_alignment = 1
 
-[node name="PipeTimerLabel" type="Label" parent="Margin/VBox"]
+[node name="PipeTimerLabel" type="Label" parent="Margin/VBox" unique_id=1356858957]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Mini-game time: 45"
 horizontal_alignment = 1
 
-[node name="PipeGrid" type="GridContainer" parent="Margin/VBox"]
+[node name="PipeGrid" type="GridContainer" parent="Margin/VBox" unique_id=811136028]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 columns = 4
 
-[node name="PipeResultLabel" type="Label" parent="Margin/VBox"]
+[node name="PipeResultLabel" type="Label" parent="Margin/VBox" unique_id=351579111]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 
-[node name="ReturnButton" type="Button" parent="Margin/VBox"]
+[node name="ReturnButton" type="Button" parent="Margin/VBox" unique_id=833301276]
 layout_mode = 2
 text = "Return to Stage"
 

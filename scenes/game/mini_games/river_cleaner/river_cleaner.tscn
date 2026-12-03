@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cuvutkdwocgya"]
 
-[ext_resource type="Script" path="res://scenes/game/mini_games/river_cleaner/river_cleaner.gd" id="1_river"]
+[ext_resource type="Script" uid="uid://6dbg5wf843cq" path="res://scenes/game/mini_games/river_cleaner/river_cleaner.gd" id="1_river"]
+[ext_resource type="Texture2D" uid="uid://eeyvvqv8bvmv" path="res://assets/art/Mini_Games/Mini Games 4/Background_3.png" id="2_gxv1u"]
 
-[node name="RiverCleaner" type="Control"]
+[node name="RiverCleaner" type="Control" unique_id=1563252045]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +12,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_river")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1881262]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.12, 0.22, 0.32, 1)
+texture = ExtResource("2_gxv1u")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=433349315]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,44 +33,44 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1345942296]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=2105188157]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "River Cleaner"
 horizontal_alignment = 1
 
-[node name="Hud" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Hud" type="HBoxContainer" parent="Margin/VBox" unique_id=119599924]
 layout_mode = 2
 
-[node name="RiverTimerLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="RiverTimerLabel" type="Label" parent="Margin/VBox/Hud" unique_id=1238135125]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mini-game time: 40"
 
-[node name="RiverProgressLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="RiverProgressLabel" type="Label" parent="Margin/VBox/Hud" unique_id=1052023017]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Caught: 0 / 8"
 
-[node name="RiverErrorLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="RiverErrorLabel" type="Label" parent="Margin/VBox/Hud" unique_id=763335096]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Errors: 0 / 3"
 horizontal_alignment = 2
 
-[node name="RiverLayer" type="Control" parent="Margin/VBox"]
+[node name="RiverLayer" type="Control" parent="Margin/VBox" unique_id=1333070196]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RiverWater" type="ColorRect" parent="Margin/VBox/RiverLayer"]
+[node name="RiverWater" type="ColorRect" parent="Margin/VBox/RiverLayer" unique_id=1222902693]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +80,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.05, 0.38, 0.55, 1)
 
-[node name="Collector" type="ColorRect" parent="Margin/VBox/RiverLayer"]
+[node name="Collector" type="ColorRect" parent="Margin/VBox/RiverLayer" unique_id=1840476695]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 300.0
@@ -89,13 +90,12 @@ offset_bottom = 430.0
 mouse_filter = 2
 color = Color(0.75, 0.75, 0.68, 1)
 
-[node name="RiverResultLabel" type="Label" parent="Margin/VBox"]
+[node name="RiverResultLabel" type="Label" parent="Margin/VBox" unique_id=1761460379]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 
-[node name="ReturnButton" type="Button" parent="Margin/VBox"]
+[node name="ReturnButton" type="Button" parent="Margin/VBox" unique_id=1563638343]
 layout_mode = 2
 text = "Return to Stage"
 

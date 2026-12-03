@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cdfq76gathx60"]
 
-[ext_resource type="Script" path="res://scenes/game/mini_games/drain_cleaner/drain_cleaner.gd" id="1_drain"]
+[ext_resource type="Script" uid="uid://dvq4whqm852rm" path="res://scenes/game/mini_games/drain_cleaner/drain_cleaner.gd" id="1_drain"]
+[ext_resource type="Texture2D" uid="uid://033qln6jv4ij" path="res://assets/art/Mini_Games/Mini Games 3/Background.png" id="2_yorhc"]
 
-[node name="DrainCleaner" type="Control"]
+[node name="DrainCleaner" type="Control" unique_id=2108770775]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +12,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_drain")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=265591864]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.20, 0.34, 0.30, 1)
+texture = ExtResource("2_yorhc")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=11407143]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,38 +33,38 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=673194589]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=884919388]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Drain Cleaner"
 horizontal_alignment = 1
 
-[node name="Hud" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Hud" type="HBoxContainer" parent="Margin/VBox" unique_id=1276901081]
 layout_mode = 2
 
-[node name="DrainTimerLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="DrainTimerLabel" type="Label" parent="Margin/VBox/Hud" unique_id=117821944]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mini-game time: 35"
 
-[node name="DrainProgressLabel" type="Label" parent="Margin/VBox/Hud"]
+[node name="DrainProgressLabel" type="Label" parent="Margin/VBox/Hud" unique_id=1615489236]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Cleared: 0 / 6"
 horizontal_alignment = 2
 
-[node name="DrainItems" type="Control" parent="Margin/VBox"]
+[node name="DrainItems" type="Control" parent="Margin/VBox" unique_id=576932008]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Drain" type="ColorRect" parent="Margin/VBox/DrainItems"]
+[node name="Drain" type="ColorRect" parent="Margin/VBox/DrainItems" unique_id=876274704]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -76,15 +77,14 @@ offset_right = 220.0
 offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.10, 0.12, 0.14, 1)
+color = Color(0.1, 0.12, 0.14, 1)
 
-[node name="DrainResultLabel" type="Label" parent="Margin/VBox"]
+[node name="DrainResultLabel" type="Label" parent="Margin/VBox" unique_id=1092390912]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 
-[node name="ReturnButton" type="Button" parent="Margin/VBox"]
+[node name="ReturnButton" type="Button" parent="Margin/VBox" unique_id=1252981749]
 layout_mode = 2
 text = "Return to Stage"
 
