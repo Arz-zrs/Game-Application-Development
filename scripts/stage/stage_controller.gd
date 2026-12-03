@@ -53,7 +53,7 @@ const TUTORIAL_STEPS: Array[Dictionary] = [
 	},
 	{
 		"title": "Earn Points and Stars",
-		"body": "Complete objectives for GREAT or AWESOME points. Running out of time or reaching an error limit gives FAILED and zero points. Your stage score determines stars; three stars unlock the balloon bonus.",
+		"body": "Complete objectives for GREAT or AWESOME points. Running out of time or reaching an error limit gives FAILED and zero points. Earn at least one star to win the stage; three stars unlock the balloon bonus.",
 	},
 	{
 		"title": "Ready to Clean?",
@@ -263,7 +263,6 @@ func _start_trash_collector() -> void:
 	var scene: PackedScene = load("res://scenes/game/mini_games/trash_collector/trash_collector.tscn")
 	active_mini_game = scene.instantiate()
 	active_mini_game.activity_duration = selected_activity.config.mini_game_duration
-	active_mini_game.target_count = 8
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
 	_add_active_mini_game()
@@ -283,7 +282,6 @@ func _start_drain_cleaner() -> void:
 	var scene: PackedScene = load("res://scenes/game/mini_games/drain_cleaner/drain_cleaner.tscn")
 	active_mini_game = scene.instantiate()
 	active_mini_game.activity_duration = selected_activity.config.mini_game_duration
-	active_mini_game.target_count = 6
 	active_mini_game.mini_game_finished.connect(_on_real_mini_game_finished)
 	active_mini_game.mini_game_closed.connect(_on_real_mini_game_closed)
 	_add_active_mini_game()
@@ -386,6 +384,9 @@ func _end_stage() -> void:
 			stage_runtime.resolve_activity(activity, 0)
 	_update_hud()
 	var stars: int = stage_runtime.get_star_count()
+	if stars == 0:
+		level_lost.emit()
+		return
 	if stars == 3 and not _is_tutorial_level():
 		_start_bonus_session()
 		return

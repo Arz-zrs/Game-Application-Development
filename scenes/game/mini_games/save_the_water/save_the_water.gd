@@ -7,6 +7,15 @@ signal mini_game_closed
 @export var grid_columns: int = 4
 @export var grid_rows: int = 4
 
+const STRAIGHT_PIPE: Texture2D = preload("res://assets/art/Mini_Games/Asset/Pipe_Lurus_MiniGames5.png")
+const ELBOW_PIPE: Texture2D = preload("res://assets/art/Mini_Games/Asset/Pipe_L_MiniGames5.png")
+const SOURCE_TEXTURE: Texture2D = preload("res://assets/art/Mini_Games/Asset/Source_Water_MiniGames5.png")
+const TARGET_TEXTURE: Texture2D = preload("res://assets/art/Mini_Games/Asset/Target_Water_MiniGames5.png")
+const TICK_SOUND: AudioStream = preload("res://assets/audio/sfx/clock_ticking_short_02.wav")
+const PIPE_TURN_SOUND: AudioStream = preload("res://assets/audio/sfx/minigame_05/pipe_turn.wav")
+const RUNNING_WATER_SOUND: AudioStream = preload("res://assets/audio/sfx/running_water.ogg")
+const FAIL_SOUND: AudioStream = preload("res://assets/audio/sfx/failed.wav")
+
 @onready var timer_label: Label = %PipeTimerLabel
 @onready var result_label: Label = %PipeResultLabel
 @onready var grid: GridContainer = %PipeGrid
@@ -15,6 +24,7 @@ var remaining_time: float
 var rotations: int = 0
 var finished: bool = false
 var pipe_buttons: Array[Button] = []
+var last_countdown_second: int = -1
 
 const EMPTY: int = 0
 const UP: int = 1
@@ -32,6 +42,7 @@ func _process(delta: float) -> void:
 		return
 	remaining_time = max(remaining_time - delta, 0.0)
 	timer_label.text = "Mini-game time: %02d" % ceili(remaining_time)
+	_play_countdown_tick()
 	if remaining_time <= 0.0:
 		_finish(false)
 
@@ -53,6 +64,11 @@ func _create_grid() -> void:
 	for index in range(grid_columns * grid_rows):
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(76, 76)
+		button.flat = true
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", 68)
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.resized.connect(_center_pipe_pivot.bind(button))
 		var base_mask: int = int(path_masks.get(index, EMPTY))
 		var initial_rotation: int = 0
 		if index != 0 and index != grid_columns * grid_rows - 1 and base_mask != EMPTY:
@@ -61,13 +77,15 @@ func _create_grid() -> void:
 				initial_rotation = (initial_rotation + 1) % 4
 		button.set_meta("base_mask", base_mask)
 		button.set_meta("rotation", initial_rotation)
-		_update_pipe_text(button)
 		button.pressed.connect(_rotate_pipe.bind(button))
 		grid.add_child(button)
 		pipe_buttons.append(button)
+		_update_pipe_visual(button)
+		if base_mask == EMPTY:
+			button.disabled = true
 
-	pipe_buttons[0].disabled = false
-	pipe_buttons[pipe_buttons.size() - 1].disabled = false
+func _center_pipe_pivot(button: Button) -> void:
+	button.pivot_offset = button.size * 0.5
 
 func _rotate_pipe(button: Button) -> void:
 	if finished:
@@ -78,43 +96,32 @@ func _rotate_pipe(button: Button) -> void:
 	rotation = (rotation + 1) % 4
 	button.set_meta("rotation", rotation)
 	rotations += 1
-	_update_pipe_text(button)
+	_update_pipe_visual(button)
+	MiniGameAudio.play(self, PIPE_TURN_SOUND)
 	if _has_source_destination_path():
 		_finish(true)
 
-func _update_pipe_text(button: Button) -> void:
+func _update_pipe_visual(button: Button) -> void:
 	var base_mask: int = int(button.get_meta("base_mask"))
 	var rotation: int = int(button.get_meta("rotation"))
 	var mask: int = _rotate_mask(base_mask, rotation)
 	var index: int = pipe_buttons.find(button)
+	var visual_turns: int = 0
 	if index == 0:
-		button.text = "Source >"
+		button.icon = SOURCE_TEXTURE
 	elif index == pipe_buttons.size() - 1:
-		button.text = "Dest ^ >"
-	elif mask == (UP | DOWN):
-		button.text = "|"
-	elif mask == (LEFT | RIGHT):
-		button.text = "-"
-	elif mask == (UP | RIGHT):
-		button.text = "UR"
-	elif mask == (RIGHT | DOWN):
-		button.text = "RD"
-	elif mask == (DOWN | LEFT):
-		button.text = "DL"
-	elif mask == (LEFT | UP):
-		button.text = "LU"
-	elif mask == (UP | RIGHT | DOWN):
-		button.text = "URD"
-	elif mask == (UP | RIGHT | LEFT):
-		button.text = "URL"
-	elif mask == (RIGHT | DOWN | LEFT):
-		button.text = "RDL"
-	elif mask == (UP | DOWN | LEFT):
-		button.text = "UDL"
-	elif mask == (UP | RIGHT | DOWN | LEFT):
-		button.text = "+"
+		button.icon = TARGET_TEXTURE
+	elif mask == EMPTY:
+		button.icon = null
 	else:
-		button.text = ""
+		button.icon = STRAIGHT_PIPE if mask == (UP | DOWN) or mask == (LEFT | RIGHT) else ELBOW_PIPE
+		if mask == (UP | DOWN) or mask == (LEFT | UP):
+			visual_turns = 1
+		elif mask == (UP | RIGHT):
+			visual_turns = 2
+		elif mask == (RIGHT | DOWN):
+			visual_turns = 3
+	button.rotation = float(visual_turns) * PI * 0.5
 
 func _rotate_mask(mask: int, turns: int) -> int:
 	var rotated: int = mask
@@ -206,6 +213,7 @@ func _finish(success: bool) -> void:
 	if finished:
 		return
 	finished = true
+	MiniGameAudio.play(self, RUNNING_WATER_SOUND if success else FAIL_SOUND)
 	var result: int = 0
 	if success:
 		var resolver: GDScript = load("res://scripts/scoring/score_resolver.gd")
@@ -213,6 +221,12 @@ func _finish(success: bool) -> void:
 		result = resolver.call("get_result", activity, true, remaining_time, 0)
 	result_label.text = "GREAT" if result == 1 else "AWESOME" if result == 2 else "FAILED"
 	mini_game_finished.emit(result, remaining_time, rotations, 0)
+
+func _play_countdown_tick() -> void:
+	var seconds_left: int = ceili(remaining_time)
+	if seconds_left > 0 and seconds_left <= 5 and seconds_left != last_countdown_second:
+		last_countdown_second = seconds_left
+		MiniGameAudio.play(self, TICK_SOUND)
 
 func _create_activity_config() -> Resource:
 	var script: GDScript = load("res://scripts/stage/activity_config.gd")

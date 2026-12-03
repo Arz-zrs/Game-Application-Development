@@ -8,15 +8,45 @@ var captured_errors: int = -1
 var warning_count: int = 0
 var completion_count: int = 0
 var captured_level_path: String = ""
+var captured_level_lost: bool = false
+
+class StageOutcomeProbe:
+	extends "res://scripts/stage/stage_controller.gd"
+
+	func _ready() -> void:
+		pass
 
 func _initialize() -> void:
-	call_deferred("_run_validation")
+	if "--minigame-only" in OS.get_cmdline_user_args():
+		call_deferred("_run_minigame_validation")
+	else:
+		call_deferred("_run_validation")
+
+func _run_minigame_validation() -> void:
+	_validate_scoring_and_stars()
+	await _validate_zero_star_stage_loss()
+	await _validate_trash_collector()
+	await _validate_waste_sorting()
+	await _validate_drain_cleaner()
+	await _validate_river_cleaner()
+	await _validate_pipe_puzzle()
+	for child in root.get_children():
+		if child is AudioStreamPlayer:
+			child.stop()
+			child.free()
+	if failures == 0:
+		print("Minigame validation passed")
+		quit(0)
+	else:
+		push_error("Minigame validation failed: %d check(s)" % failures)
+		quit(1)
 
 func _run_validation() -> void:
 	_validate_countdown_signals()
 	_validate_scoring_and_stars()
 	await _validate_stage_timers()
 	await _validate_tutorial_selection()
+	await _validate_zero_star_stage_loss()
 	_validate_reset_checkpoint()
 	await _validate_trash_collector()
 	await _validate_waste_sorting()
@@ -51,6 +81,9 @@ func _capture_completion() -> void:
 
 func _capture_level_changed(level_path: String) -> void:
 	captured_level_path = level_path
+
+func _capture_level_lost() -> void:
+	captured_level_lost = true
 
 func _reset_capture() -> void:
 	captured_result = -1
@@ -360,6 +393,48 @@ func _validate_tutorial_selection() -> void:
 	GlobalState.save()
 	await _remove_scene(scene)
 
+func _validate_zero_star_stage_loss() -> void:
+	captured_level_lost = false
+	var stage := StageOutcomeProbe.new()
+	var stage_config = load("res://scripts/stage/stage_config.gd").new()
+	var activity_config = load("res://scripts/stage/activity_config.gd").new()
+	activity_config.id = "zero_star_probe"
+	activity_config.awesome_points = 150
+	stage_config.activities.append(activity_config)
+	stage.stage_runtime = load("res://scripts/stage/stage_runtime.gd").new(stage_config)
+	for child_data in [
+		["StageTimerLabel", Label.new()],
+		["StageScoreLabel", Label.new()],
+		["StarLabel", Label.new()],
+		["BubbleLayer", Control.new()],
+		["ActivityPopup", PanelContainer.new()],
+		["PopupTitle", Label.new()],
+		["PopupObjective", Label.new()],
+		["PopupBubbleTimer", Label.new()],
+		["MiniGamePanel", PanelContainer.new()],
+		["MiniGameTitle", Label.new()],
+		["MiniGameObjective", Label.new()],
+		["MiniGameTimerLabel", Label.new()],
+		["StageResult", PanelContainer.new()],
+		["ResultText", Label.new()],
+	]:
+		var child: Node = child_data[1]
+		child.name = child_data[0]
+		child.unique_name_in_owner = true
+		if child.name == "StageResult":
+			(child as Control).hide()
+		stage.add_child(child)
+		child.owner = stage
+	stage.level_lost.connect(_capture_level_lost)
+	stage.stage_runtime.mini_game_points = 1
+	_check(stage.stage_runtime.get_star_count() == 0, "A score below the one-star threshold should have no stars.")
+	root.add_child(stage)
+	await process_frame
+	stage.call("_end_stage")
+	_check(captured_level_lost, "A stage with zero stars should emit the level-lost signal.")
+	_check(not stage.get_node("%StageResult").visible, "A zero-star stage should not show the win result.")
+	await _remove_scene(stage)
+
 func _validate_reset_checkpoint() -> void:
 	var game_state: GameState = GameState.get_or_create_state()
 	var previous_level_states: Dictionary = game_state.level_states.duplicate()
@@ -437,9 +512,30 @@ func _validate_trash_collector() -> void:
 	var scene = await _instantiate_scene("res://scenes/game/mini_games/trash_collector/trash_collector.tscn")
 	if scene == null:
 		return
-	scene.target_count = 2
+	var initial_items: Array = scene.get_node("%ItemsLayer").get_children()
+	_check(
+		scene.target_count >= 8 and scene.target_count <= 14,
+		"Trash Collector should randomly choose a count in its configured default range."
+	)
+	_check(initial_items.size() == scene.target_count, "Trash Collector should spawn its selected random count.")
+	scene.minimum_trash_count = 2
+	scene.maximum_trash_count = 2
 	scene.call("_spawn_trash_items")
 	var items: Array = scene.get_node("%ItemsLayer").get_children()
+	_check(items.size() == 2, "Trash Collector should honor its configured spawn range.")
+	_check(
+		items[0] is TextureButton and items[0].texture_normal != null,
+		"Trash Collector items should use supplied art."
+	)
+	if items.size() >= 2:
+		_check(items[0].global_position != items[1].global_position, "Trash Collector items should get distinct ground positions.")
+		var ground_top: float = scene.get_viewport_rect().size.y * 0.35
+		var ground_bottom: float = scene.get_viewport_rect().size.y * 0.78
+		for item in items:
+			_check(
+				item.global_position.y >= ground_top and item.global_position.y <= ground_bottom,
+				"Trash Collector items should spawn on the ground."
+			)
 	scene.mini_game_finished.connect(_capture_mini_game_result)
 	scene.call("_collect_item", items[0])
 	scene.call("_collect_item", items[1])
@@ -454,9 +550,12 @@ func _validate_waste_sorting() -> void:
 		return
 	success_scene.mini_game_finished.connect(_capture_mini_game_result)
 	var items: Array = success_scene.get_node("%WasteItems").get_children()
+	_check(items.size() == 8, "Waste Sorting should display all eight waste items.")
+	_check(success_scene.get_node("%Bins").get_child_count() == 3, "Waste Sorting should use three supplied category bins.")
 	for index in range(items.size()):
-		success_scene.call("_select_item", items[index], index % 4)
-		success_scene.call("_on_bin_pressed", index % 4)
+		var category: int = items[index].get_meta("category")
+		success_scene.call("_select_item", items[index], category)
+		success_scene.call("_on_bin_pressed", category)
 	_check(captured_result == 2, "Sorting every item correctly should resolve as AWESOME.")
 	_check(captured_actions == 8, "Waste Sorting should report all correct sorts.")
 	await _remove_scene(success_scene)
@@ -480,18 +579,28 @@ func _validate_drain_cleaner() -> void:
 	var scene = await _instantiate_scene("res://scenes/game/mini_games/drain_cleaner/drain_cleaner.tscn")
 	if scene == null:
 		return
-	scene.target_count = 1
+	var initial_clogs: Array = scene.get_node("%DrainItems").get_children()
+	_check(
+		scene.target_count >= 10 and scene.target_count <= 18,
+		"Drain Cleaner should randomly choose a count in its configured default range."
+	)
+	_check(initial_clogs.size() == scene.target_count, "Drain Cleaner should spawn its selected random count.")
+	scene.minimum_clog_count = 1
+	scene.maximum_clog_count = 1
 	scene.call("_spawn_clogs")
 	scene.mini_game_finished.connect(_capture_mini_game_result)
-	var clog: Button
+	var clog: TextureButton
 	for child in scene.get_node("%DrainItems").get_children():
-		if child is Button:
+		if child is TextureButton:
 			clog = child
 			break
 	_check(clog != null, "Drain Cleaner should create at least one selectable clog.")
 	if clog == null:
 		await _remove_scene(scene)
 		return
+	_check(clog.texture_normal != null, "Drain Cleaner clogs should use supplied waste art.")
+	for child in scene.get_node("%DrainItems").get_children():
+		_check(is_equal_approx(child.position.y, clog.position.y), "Drain Cleaner clogs should be arranged in one row.")
 	scene.call("_clear_clog", clog)
 	_check(captured_result == 2, "Clearing all drain clogs quickly should resolve as AWESOME.")
 	_check(captured_actions == 1, "Drain Cleaner should report its cleared count.")
@@ -504,6 +613,15 @@ func _validate_river_cleaner() -> void:
 		return
 	scene.target_count = 1
 	scene.mini_game_finished.connect(_capture_mini_game_result)
+	scene.call("_spawn_waste")
+	var spawned_waste: TextureRect
+	for child in scene.get_node("%RiverLayer").get_children():
+		if child is TextureRect and child != scene.get_node("%Collector"):
+			spawned_waste = child
+			break
+	_check(spawned_waste != null and spawned_waste.texture != null, "River Cleaner waste should use supplied art.")
+	if is_instance_valid(spawned_waste):
+		spawned_waste.free()
 	var waste := ColorRect.new()
 	waste.name = "Waste"
 	waste.size = Vector2(28, 28)
@@ -565,10 +683,34 @@ func _validate_pipe_puzzle() -> void:
 	if scene == null:
 		return
 	scene.mini_game_finished.connect(_capture_mini_game_result)
+	_check(scene.pipe_buttons[0].icon != null, "Save the Water should render the supplied source art.")
+	_check(scene.pipe_buttons[1].icon != null, "Save the Water should render supplied pipe art.")
+	var rotating_button: Button = scene.pipe_buttons[1]
+	var cell_center_before: Vector2 = rotating_button.get_global_transform() * (rotating_button.size * 0.5)
+	rotating_button.set_meta("rotation", 1)
+	scene.call("_update_pipe_visual", rotating_button)
+	var cell_center_after: Vector2 = rotating_button.get_global_transform() * (rotating_button.size * 0.5)
+	_check(cell_center_before.is_equal_approx(cell_center_after), "Rotating a pipe should keep it centered in its grid cell.")
+	for turns in range(4):
+		rotating_button.set_meta("rotation", turns)
+		scene.call("_update_pipe_visual", rotating_button)
+		_check(
+			is_equal_approx(rotating_button.rotation, float(turns % 2) * PI * 0.5),
+			"Straight pipe visuals should match their logical orientation."
+		)
+	var elbow_button: Button = scene.pipe_buttons[3]
+	for turns in range(4):
+		elbow_button.set_meta("rotation", turns)
+		scene.call("_update_pipe_visual", elbow_button)
+		_check(
+			is_equal_approx(elbow_button.rotation, float(turns) * PI * 0.5),
+			"Elbow pipe visuals should match their logical orientation."
+		)
 	_check(not scene.call("_has_source_destination_path"), "Scrambled pipe grid should not start connected.")
 	var path_indices: Array[int] = [1, 2, 3, 7, 11]
 	for index in path_indices:
 		scene.pipe_buttons[index].set_meta("rotation", 0)
+		scene.call("_update_pipe_visual", scene.pipe_buttons[index])
 	_check(scene.call("_has_source_destination_path"), "Correct pipe orientations should connect source to destination.")
 	scene.call("_finish", true)
 	_check(captured_result == 2, "Completing the pipe path quickly should resolve as AWESOME.")

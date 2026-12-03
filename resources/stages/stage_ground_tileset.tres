@@ -1,38 +1,25 @@
 [gd_resource type="TileSet" format=3 uid="uid://w6oxgk7slmt2"]
 
-[ext_resource type="Texture2D" uid="uid://6p0yobflw5mg" path="res://assets/art/tile_original_size.png" id="1_tile"]
-[ext_resource type="Texture2D" uid="uid://csiqml0umk01x" path="res://assets/art/building_1.png" id="3_building_1"]
-[ext_resource type="Texture2D" uid="uid://qi6ua5mhtgr2" path="res://assets/art/water.png" id="3_x63bo"]
-[ext_resource type="Texture2D" uid="uid://cysilcklbtre8" path="res://assets/art/building_2.png" id="4_building_2"]
-[ext_resource type="Texture2D" uid="uid://crc4ogpwh7u81" path="res://assets/art/floor_building.png" id="5_6puhn"]
-[ext_resource type="Texture2D" uid="uid://cnm684tiw4a5s" path="res://assets/art/floor_base.png" id="6_floor_base"]
-[ext_resource type="Texture2D" uid="uid://1k708pthj87o" path="res://assets/art/road.png" id="7_road"]
-[ext_resource type="Texture2D" uid="uid://rdh6wvknrh6r" path="res://assets/art/Road_4_Way.png" id="8_road_4_way"]
-[ext_resource type="Texture2D" uid="uid://bqnsqdcx7hxan" path="res://assets/art/building_floor.png" id="10_x42ju"]
-[ext_resource type="Texture2D" uid="uid://ddwns58l8xwdy" path="res://assets/art/dirt_floor.png" id="11_us0xs"]
-[ext_resource type="Texture2D" uid="uid://bfesew0x7fc6b" path="res://assets/art/grassy_road.png" id="12_lh6f1"]
-[ext_resource type="Texture2D" uid="uid://d20mp4ewx17yw" path="res://assets/art/roadway.png" id="13_jy5x6"]
-[ext_resource type="Texture2D" uid="uid://bi4ml60f75rgb" path="res://assets/art/road_intersection.png" id="14_1p81c"]
-[ext_resource type="Texture2D" uid="uid://bg04femhxxx7e" path="res://assets/art/sandy_floor.png" id="15_6sq5w"]
-[ext_resource type="Texture2D" uid="uid://b12hbaqu5ou86" path="res://assets/art/Building_6.png" id="16_building_6"]
-[ext_resource type="Texture2D" uid="uid://bcf5xadgv5168" path="res://assets/art/Car_1_back.png" id="17_sq3fr"]
-[ext_resource type="Texture2D" uid="uid://c2rjh7rf6bg3n" path="res://assets/art/Tree_1.png" id="17_tree_1"]
-[ext_resource type="Texture2D" uid="uid://cm166bp8bvw28" path="res://assets/art/Car_1_Front.png" id="18_86jxy"]
-[ext_resource type="Texture2D" uid="uid://bttpavqgvpywh" path="res://assets/art/Building_3.png" id="18_building_3"]
-[ext_resource type="Texture2D" uid="uid://dspmhdsmr82of" path="res://assets/art/Car_2_Back.png" id="19_3cst7"]
-[ext_resource type="Texture2D" uid="uid://pqdfbkq33oqi" path="res://assets/art/Building_4.png" id="19_building_4"]
-[ext_resource type="Texture2D" uid="uid://cmnv0g1pmruth" path="res://assets/art/Building_5.png" id="20_building_5"]
-[ext_resource type="Texture2D" uid="uid://dqpj21dxnmy1c" path="res://assets/art/Car_2_Front.png" id="20_cpsa3"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tile"]
-texture = ExtResource("1_tile")
-texture_region_size = Vector2i(128, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6puhn"]
-texture = ExtResource("7_road")
-texture_region_size = Vector2i(128, 64)
-0:0/0 = 0
+[ext_resource type="Texture2D" uid="uid://csiqml0umk01x" path="res://assets/art/tiles/building_1.png" id="3_building_1"]
+[ext_resource type="Texture2D" uid="uid://qi6ua5mhtgr2" path="res://assets/art/tiles/water.png" id="3_x63bo"]
+[ext_resource type="Texture2D" uid="uid://cysilcklbtre8" path="res://assets/art/tiles/building_2.png" id="4_building_2"]
+[ext_resource type="Texture2D" uid="uid://crc4ogpwh7u81" path="res://assets/art/tiles/floor_building.png" id="5_6puhn"]
+[ext_resource type="Texture2D" uid="uid://cnm684tiw4a5s" path="res://assets/art/tiles/floor_base.png" id="6_floor_base"]
+[ext_resource type="Texture2D" uid="uid://bqnsqdcx7hxan" path="res://assets/art/tiles/building_floor.png" id="10_x42ju"]
+[ext_resource type="Texture2D" uid="uid://ddwns58l8xwdy" path="res://assets/art/tiles/dirt_floor.png" id="11_us0xs"]
+[ext_resource type="Texture2D" uid="uid://bfesew0x7fc6b" path="res://assets/art/tiles/grassy_road.png" id="12_lh6f1"]
+[ext_resource type="Texture2D" uid="uid://d20mp4ewx17yw" path="res://assets/art/tiles/roadway.png" id="13_jy5x6"]
+[ext_resource type="Texture2D" uid="uid://bi4ml60f75rgb" path="res://assets/art/tiles/road_intersection.png" id="14_1p81c"]
+[ext_resource type="Texture2D" uid="uid://bg04femhxxx7e" path="res://assets/art/tiles/sandy_floor.png" id="15_6sq5w"]
+[ext_resource type="Texture2D" uid="uid://b12hbaqu5ou86" path="res://assets/art/tiles/Building_6.png" id="16_building_6"]
+[ext_resource type="Texture2D" uid="uid://bcf5xadgv5168" path="res://assets/art/tiles/Car_1_back.png" id="17_sq3fr"]
+[ext_resource type="Texture2D" uid="uid://c2rjh7rf6bg3n" path="res://assets/art/tiles/Tree_1.png" id="17_tree_1"]
+[ext_resource type="Texture2D" uid="uid://cm166bp8bvw28" path="res://assets/art/tiles/Car_1_Front.png" id="18_86jxy"]
+[ext_resource type="Texture2D" uid="uid://bttpavqgvpywh" path="res://assets/art/tiles/Building_3.png" id="18_building_3"]
+[ext_resource type="Texture2D" uid="uid://dspmhdsmr82of" path="res://assets/art/tiles/Car_2_Back.png" id="19_3cst7"]
+[ext_resource type="Texture2D" uid="uid://pqdfbkq33oqi" path="res://assets/art/tiles/Building_4.png" id="19_building_4"]
+[ext_resource type="Texture2D" uid="uid://cmnv0g1pmruth" path="res://assets/art/tiles/Building_5.png" id="20_building_5"]
+[ext_resource type="Texture2D" uid="uid://dqpj21dxnmy1c" path="res://assets/art/tiles/Car_2_Front.png" id="20_cpsa3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wgis"]
 texture = ExtResource("3_x63bo")
@@ -61,11 +48,6 @@ texture_region_size = Vector2i(128, 80)
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor_base"]
 texture = ExtResource("6_floor_base")
 texture_region_size = Vector2i(128, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_road_4_way"]
-texture = ExtResource("8_road_4_way")
-texture_region_size = Vector2i(256, 128)
 0:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_building_6"]
@@ -163,18 +145,15 @@ tile_shape = 1
 tile_layout = 5
 tile_offset_axis = 1
 tile_size = Vector2i(128, 64)
-sources/0 = SubResource("TileSetAtlasSource_tile")
 sources/12 = SubResource("TileSetAtlasSource_upjy0")
 sources/13 = SubResource("TileSetAtlasSource_building_1")
 sources/14 = SubResource("TileSetAtlasSource_building_2")
 sources/15 = SubResource("TileSetAtlasSource_floor_base")
-sources/17 = SubResource("TileSetAtlasSource_road_4_way")
 sources/19 = SubResource("TileSetAtlasSource_building_6")
 sources/20 = SubResource("TileSetAtlasSource_tree_1")
 sources/21 = SubResource("TileSetAtlasSource_building_3")
 sources/22 = SubResource("TileSetAtlasSource_building_4")
 sources/23 = SubResource("TileSetAtlasSource_building_5")
-sources/1 = SubResource("TileSetAtlasSource_6puhn")
 sources/2 = SubResource("TileSetAtlasSource_ucmat")
 sources/3 = SubResource("TileSetAtlasSource_sq3fr")
 sources/4 = SubResource("TileSetAtlasSource_86jxy")
