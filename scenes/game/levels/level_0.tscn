@@ -1,17 +1,20 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://wair2pg4tvbi"]
 
-[ext_resource type="PackedScene" path="res://scenes/game/levels/level_1.tscn" id="1_level_1"]
+[ext_resource type="PackedScene" uid="uid://ccve50drghao5" path="res://scenes/game/levels/level_1.tscn" id="1_level_1"]
 
-[node name="Level0Tutorial" instance=ExtResource("1_level_1")]
+[node name="Level0Tutorial" unique_id=990627186 instance=ExtResource("1_level_1")]
 next_level_path = "res://scenes/game/levels/level_1.tscn"
 
-[node name="TutorialButton" type="Button" parent="TopHud" unique_name_in_owner=true]
+[node name="Background" parent="." index="0" unique_id=1994911005]
+color = Color(0.92941177, 0.7254902, 0.5882353, 1)
+
+[node name="TutorialButton" type="Button" parent="TopHud" parent_id_path=PackedInt32Array(1419581762) index="4" unique_id=102385560]
 layout_mode = 2
 text = "Guide"
 
-[node name="TutorialOverlay" type="Control" parent="." unique_name_in_owner=true]
-z_index = 2
+[node name="TutorialOverlay" type="Control" parent="." index="5" unique_id=1645984298]
 visible = false
+z_index = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dimmer" type="ColorRect" parent="TutorialOverlay"]
+[node name="Dimmer" type="ColorRect" parent="TutorialOverlay" index="0" unique_id=1843092982]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.72)
 
-[node name="TutorialPanel" type="PanelContainer" parent="TutorialOverlay"]
+[node name="TutorialPanel" type="PanelContainer" parent="TutorialOverlay" index="1" unique_id=588384259]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -42,50 +45,50 @@ offset_bottom = 205.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="TutorialOverlay/TutorialPanel"]
+[node name="Margin" type="MarginContainer" parent="TutorialOverlay/TutorialPanel" index="0" unique_id=761081914]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin" index="0" unique_id=1209018617]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TutorialTitle" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" unique_name_in_owner=true]
+[node name="TutorialTitle" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="0" unique_id=1142343579]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Welcome to Tidy Trails"
 horizontal_alignment = 1
 
-[node name="TutorialBody" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" unique_name_in_owner=true]
+[node name="TutorialBody" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="1" unique_id=933450012]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Tutorial instructions"
-autowrap_mode = 3
 vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="TutorialStepLabel" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" unique_name_in_owner=true]
+[node name="TutorialStepLabel" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="2" unique_id=1071569567]
 layout_mode = 2
 text = "Step 1 of 6"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="3" unique_id=2126948770]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TutorialSkipButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons"]
+[node name="TutorialSkipButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="0" unique_id=1494392779]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Skip"
 
-[node name="TutorialPreviousButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" unique_name_in_owner=true]
+[node name="TutorialPreviousButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="1" unique_id=36512416]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Previous"
 
-[node name="TutorialNextButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" unique_name_in_owner=true]
+[node name="TutorialNextButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="2" unique_id=198981992]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Next"

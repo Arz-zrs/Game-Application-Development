@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://byqs5o8mab5wq"]
 
-[ext_resource type="Script" path="res://scenes/game/levels/level_2.gd" id="1_level"]
-[ext_resource type="PackedScene" path="res://scenes/game/stages/stage_ground.tscn" id="2_ground"]
+[ext_resource type="Script" uid="uid://c0cjr2duj82x8" path="res://scenes/game/levels/level_2.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://b2khcn70r4uio" path="res://scenes/game/stages/stage_ground.tscn" id="2_ground"]
 
-[node name="Level2" type="Control"]
+[node name="Level2" type="Control" unique_id=735973447]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,18 +13,30 @@ grow_vertical = 2
 script = ExtResource("1_level")
 next_level_path = "res://scenes/game/levels/level_3.tscn"
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=670196232]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.35, 0.50, 0.36, 1)
+color = Color(0.92941177, 0.7254902, 0.5882353, 1)
 
-[node name="StageGround" parent="." instance=ExtResource("2_ground")]
+[node name="TopHudHeader" type="ColorRect" parent="." unique_id=1325715436]
+z_index = 3
+layout_mode = 0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 56.0
+offset_bottom = 50.0
+scale = Vector2(27.960003, 1.6800005)
+color = Color(0.5680057, 0.46002054, 0.39273965, 1)
 
-[node name="TopHud" type="HBoxContainer" parent="."]
+[node name="StageGround" parent="." unique_id=1342121355 instance=ExtResource("2_ground")]
+tile_map_data = PackedByteArray("AAAGAAYABgAAAAAAAAAFAAYABgAAAAAAAAAHAAYABgAAAAAAAAAIAAYABgAAAAAAAAAJAAYABgAAAAAAAAAKAAYABgAAAAAAAAALAAYABgAAAAAAAAAMAAYABgAAAAAAAAANAAYABgAAAAAAAAAOAAYABgAAAAAAAAAGAAcAAwAAAAAAAAAHAAcAAwAAAAAAAAAIAAcAAwAAAAAAAAAJAAcAAwAAAAAAAAAKAAcAAwAAAAAAAAALAAcAAwAAAAAAAAAMAAcAAwAAAAAAAAANAAcAAwAAAAAAAAAHAAgACgAAAAAAAAAIAAgACgAAAAAAAAAJAAgACgAAAAAAAAAKAAgACgAAAAAAAAALAAgACgAAAAAAAAAIAAkACgAAAAAAAAAJAAkACgAAAAAAAAAKAAkACgAAAAAAAAALAAkACgAAAAAAAAAJAAoACgAAAAAAAAAKAAoACgAAAAAAAAAEAAUADwAAAAAAAAAFAAUADwAAAAAAAAAGAAUADwAAAAAAAAAHAAUADwAAAAAAAAAIAAUADwAAAAAAAAAJAAUADwAAAAAAAAAKAAUADwAAAAAAAAALAAUADwAAAAAAAAAMAAUADwAAAAAAAAANAAUADwAAAAAAAAAOAAUADwAAAAAAAAAPAAUADwAAAAAAAAAHAAMABwAAAAAAAAAHAAIAIwAAAAAAABAHAAEABwAAAAAAAAAHAAAABwAAAAAAAAAHAP//IwAAAAAAABAHAP7/BwAAAAAAAAAHAP3/BwAAAAAAAAAHAPz/IwAAAAAAABAHAPv/BwAAAAAAAAAHAPr/BwAAAAAAAAAHAPn/BwAAAAAAAAAHAPj/BwAAAAAAAAANAAMABwAAAAAAAAANAAIABwAAAAAAAAANAAEAIgAAAAAAABANAAAABwAAAAAAAAANAP//BwAAAAAAAAANAP7/BwAAAAAAAAANAP3/IgAAAAAAABANAPz/BwAAAAAAAAANAPv/BwAAAAAAAAAMAAQAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAP//AAAAAAAAAAAMAP7/AAAAAAAAAAALAP3/AgAAAAAAAAALAPz/AgAAAAAAAAAMAPz/AAAAAAAAAAAMAP3/AAAAAAAAAAALAP7/AgAAAAAAAAAKAP7/AgAAAAAAAAAKAPz/AgAAAAAAAAAJAP7/AgAAAAAAAAAJAP3/AgAAAAAAAAAKAPv/EwAAAAAAAAALAPv/AgAAAAAAAAAMAPv/AAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAP//AAAAAAAAAAAOAP7/AAAAAAAAAAAOAP3/AAAAAAAAAAAPAP7/DwAAAAAAAAAPAP//DwAAAAAAAAAQAP//AwAAAAAAAAAQAAAAAwAAAAAAAAARAAAACgAAAAAAAAARAAEACgAAAAAAAAASAAEACgAAAAAAAAARAAIACgAAAAAAAAASAAIACgAAAAAAAAARAAMACgAAAAAAAAAQAAMAAwAAAAAAAAAQAAQAAwAAAAAAAAAPAAQADwAAAAAAAAAPAAMADwAAAAAAAAAPAAIADwAAAAAAAAAPAAEADwAAAAAAAAAPAAAADwAAAAAAAAAQAAEAAwAAAAAAAAAQAAIAAwAAAAAAAAALAP//AgAAAAAAAAAKAP//EwAAAAAAAAAKAAAAAgAAAAAAAAALAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAAKAAEAEwAAAAAAAAAJAAEAAgAAAAAAAAALAAEAAgAAAAAAAAALAAIAAgAAAAAAAAAKAAIAAgAAAAAAAAALAAMAAgAAAAAAAAAKAAMAFAAAAAAAAAAKAAQAAgAAAAAAAAAJAAQAAgAAAAAAAAALAAQAAgAAAAAAAAAIAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAFAAQAAgAAAAAAAAAEAAQAAgAAAAAAAAAGAAMAAAAAAAAAAAAFAAMAAgAAAAAAAAAFAAIAAgAAAAAAAAAEAAMAFAAAAAAAAAADAAQAAgAAAAAAAAADAAMAFAAAAAAAAAAEAAIAEwAAAAAAAAAEAAEAAgAAAAAAAAADAAEAAgAAAAAAAAAFAAEAAgAAAAAAAAAFAAAAAgAAAAAAAAAFAP//AgAAAAAAAAAEAP//AgAAAAAAAAADAAAAAgAAAAAAAAADAP7/AgAAAAAAAAAEAP7/EwAAAAAAAAAFAP7/AgAAAAAAAAAEAP3/AgAAAAAAAAADAP3/AgAAAAAAAAAFAP3/AgAAAAAAAAAFAPz/AgAAAAAAAAAEAPz/EwAAAAAAAAAEAPv/AgAAAAAAAAAFAPv/AgAAAAAAAAAGAPv/AAAAAAAAAAAGAPr/AAAAAAAAAAAGAPn/AAAAAAAAAAAFAPr/AgAAAAAAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAAAAAAGAP7/AAAAAAAAAAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAP//AAAAAAAAAAAIAP7/AAAAAAAAAAAIAP3/AAAAAAAAAAAIAPz/AAAAAAAAAAAIAPv/AAAAAAAAAAAJAPv/AgAAAAAAAAATAAIACgAAAAAAAAACAAQABgAAAAAAAAACAAMABgAAAAAAAAACAAIABgAAAAAAAAACAAEABgAAAAAAAAACAAAABgAAAAAAAAACAP//BgAAAAAAAAACAP7/BgAAAAAAAAACAP3/BgAAAAAAAAABAP7/BgAAAAAAAAABAP//BgAAAAAAAAABAAAABgAAAAAAAAABAAMABgAAAAAAAAABAAIABgAAAAAAAAABAAEABgAAAAAAAAAAAAEABgAAAAAAAAAAAAAABgAAAAAAAAD//wAABgAAAAAAAAAAAP//BgAAAAAAAAAFAPn/AgAAAAAAAAAJAPr/AgAAAAAAAAAJAPn/FAAAAAAAAAAJAPj/BgAAAAAAAAAKAPn/FAAAAAAAAAAKAPr/AgAAAAAAAAALAPr/AgAAAAAAAAALAPn/BgAAAAAAAAAIAPr/AAAAAAAAAAAIAPn/AAAAAAAAAAAIAPj/AAAAAAAAAAAIAPf/AAAAAAAAAAASAAMACgAAAAAAAAARAAQACgAAAAAAAAAQAP7/AwAAAAAAAAAPAP3/DwAAAAAAAAAOAPz/AAAAAAAAAAAMAAgACgAAAAAAAAAKAP3/EwAAAAAAAAAEAAAAEwAAAAAAAAAJAAMAFAAAAAAAAAADAPv/AgAAAAAAAAADAPz/AgAAAAAAAAAEAPr/AgAAAAAAAAADAPr/AgAAAAAAAAAEAPn/FAAAAAAAAAADAPn/FAAAAAAAAAA=")
+
+[node name="TopHud" type="HBoxContainer" parent="." unique_id=810763036]
+z_index = 3
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -32,30 +44,31 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = -24.0
 offset_bottom = 64.0
+grow_horizontal = 2
 
-[node name="StageTitle" type="Label" parent="TopHud"]
+[node name="StageTitle" type="Label" parent="TopHud" unique_id=12088901]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
 text = "Stage 2"
 
-[node name="StageTimerLabel" type="Label" parent="TopHud"]
+[node name="StageTimerLabel" type="Label" parent="TopHud" unique_id=518102362]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Stage time: 210"
 
-[node name="StageScoreLabel" type="Label" parent="TopHud"]
+[node name="StageScoreLabel" type="Label" parent="TopHud" unique_id=325819540]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Points: 0"
 
-[node name="StarLabel" type="Label" parent="TopHud"]
+[node name="StarLabel" type="Label" parent="TopHud" unique_id=1639051223]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Stars: 0"
 
-[node name="BubbleLayer" type="Control" parent="."]
+[node name="BubbleLayer" type="Control" parent="." unique_id=1974439947]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -64,8 +77,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ActivityPopup" type="PanelContainer" parent="."]
+[node name="ActivityPopup" type="PanelContainer" parent="." unique_id=2029725625]
 unique_name_in_owner = true
+visible = false
+z_index = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -76,50 +91,53 @@ offset_left = -180.0
 offset_top = -130.0
 offset_right = 180.0
 offset_bottom = 130.0
-visible = false
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="ActivityPopup"]
+[node name="Margin" type="MarginContainer" parent="ActivityPopup" unique_id=1049155868]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBox" type="VBoxContainer" parent="ActivityPopup/Margin"]
+[node name="VBox" type="VBoxContainer" parent="ActivityPopup/Margin" unique_id=1662707256]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PopupTitle" type="Label" parent="ActivityPopup/Margin/VBox"]
+[node name="PopupTitle" type="Label" parent="ActivityPopup/Margin/VBox" unique_id=1399035461]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Activity"
 
-[node name="PopupObjective" type="Label" parent="ActivityPopup/Margin/VBox"]
+[node name="PopupObjective" type="Label" parent="ActivityPopup/Margin/VBox" unique_id=192134713]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Objective"
 
-[node name="PopupBubbleTimer" type="Label" parent="ActivityPopup/Margin/VBox"]
+[node name="PopupBubbleTimer" type="Label" parent="ActivityPopup/Margin/VBox" unique_id=880687906]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Activity time"
 
-[node name="Buttons" type="HBoxContainer" parent="ActivityPopup/Margin/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="ActivityPopup/Margin/VBox" unique_id=1364240756]
 layout_mode = 2
 
-[node name="Close" type="Button" parent="ActivityPopup/Margin/VBox/Buttons"]
+[node name="Close" type="Button" parent="ActivityPopup/Margin/VBox/Buttons" unique_id=1473880017]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Close"
 
-[node name="Start" type="Button" parent="ActivityPopup/Margin/VBox/Buttons"]
+[node name="Start" type="Button" parent="ActivityPopup/Margin/VBox/Buttons" unique_id=73895606]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Start"
 
-[node name="MiniGamePanel" type="PanelContainer" parent="."]
+[node name="MiniGamePanel" type="PanelContainer" parent="." unique_id=1292254604]
 unique_name_in_owner = true
+visible = false
+z_index = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -130,31 +148,34 @@ offset_left = -220.0
 offset_top = -160.0
 offset_right = 220.0
 offset_bottom = 160.0
-visible = false
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="MiniGamePanel"]
+[node name="Margin" type="MarginContainer" parent="MiniGamePanel" unique_id=2007568480]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="MiniGamePanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MiniGamePanel/Margin" unique_id=527451332]
 layout_mode = 2
 
-[node name="MiniGameTitle" type="Label" parent="MiniGamePanel/Margin/VBox"]
+[node name="MiniGameTitle" type="Label" parent="MiniGamePanel/Margin/VBox" unique_id=1035575686]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Mini-game"
 
-[node name="MiniGameObjective" type="Label" parent="MiniGamePanel/Margin/VBox"]
+[node name="MiniGameObjective" type="Label" parent="MiniGamePanel/Margin/VBox" unique_id=1481257858]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Objective"
 
-[node name="MiniGameTimerLabel" type="Label" parent="MiniGamePanel/Margin/VBox"]
+[node name="MiniGameTimerLabel" type="Label" parent="MiniGamePanel/Margin/VBox" unique_id=1040633992]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Mini-game time"
 
-[node name="StageResult" type="PanelContainer" parent="."]
+[node name="StageResult" type="PanelContainer" parent="." unique_id=1097457947]
 unique_name_in_owner = true
+visible = false
+z_index = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -165,20 +186,21 @@ offset_left = -180.0
 offset_top = -140.0
 offset_right = 180.0
 offset_bottom = 140.0
-visible = false
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="StageResult"]
+[node name="Margin" type="MarginContainer" parent="StageResult" unique_id=1254908221]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="StageResult/Margin"]
+[node name="VBox" type="VBoxContainer" parent="StageResult/Margin" unique_id=1459080319]
 layout_mode = 2
 
-[node name="ResultText" type="Label" parent="StageResult/Margin/VBox"]
+[node name="ResultText" type="Label" parent="StageResult/Margin/VBox" unique_id=1655887423]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Final score"
 
-[node name="Continue" type="Button" parent="StageResult/Margin/VBox"]
+[node name="Continue" type="Button" parent="StageResult/Margin/VBox" unique_id=1256037877]
 layout_mode = 2
 text = "Continue"
 

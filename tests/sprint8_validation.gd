@@ -165,6 +165,11 @@ func _validate_stage_ground(stage: Node) -> void:
 	)
 	var cafe_source := ground.tile_set.get_source(13) as TileSetAtlasSource
 	var hospital_source := ground.tile_set.get_source(14) as TileSetAtlasSource
+	var building_6_source := ground.tile_set.get_source(19) as TileSetAtlasSource
+	var tree_1_source := ground.tile_set.get_source(20) as TileSetAtlasSource
+	var building_3_source := ground.tile_set.get_source(21) as TileSetAtlasSource
+	var building_4_source := ground.tile_set.get_source(22) as TileSetAtlasSource
+	var building_5_source := ground.tile_set.get_source(23) as TileSetAtlasSource
 	var floor_base_source := ground.tile_set.get_source(15) as TileSetAtlasSource
 	var road_source := ground.tile_set.get_source(16) as TileSetAtlasSource
 	var road_4_way_source := ground.tile_set.get_source(17) as TileSetAtlasSource
@@ -193,28 +198,92 @@ func _validate_stage_ground(stage: Node) -> void:
 		"Four-way junction should import at a 2 × 2 tile footprint."
 	)
 	_check(
-		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(256, 167),
+		cafe_source != null and cafe_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 80),
 		"Cafe tile atlas region should preserve the full imported sprite."
 	)
 	_check(
-		hospital_source != null and hospital_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(256, 168),
+		hospital_source != null and hospital_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 80),
 		"Hospital tile atlas region should preserve the full imported sprite."
 	)
 	_check(
-		cafe_source != null and cafe_source.texture.get_size() == Vector2(256, 167),
-		"Cafe sprite should import at two ground tiles wide while preserving its aspect ratio."
+		cafe_source != null and cafe_source.texture.get_size() == Vector2(128, 80),
+		"Cafe sprite should import at one ground tile wide while preserving its aspect ratio."
 	)
 	_check(
-		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -66),
+		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -17),
 		"Cafe tile origin should align its baked sidewalk base to the map cell."
 	)
 	_check(
-		hospital_source != null and hospital_source.texture.get_size() == Vector2(256, 168),
-		"Hospital sprite should import at two ground tiles wide while preserving its aspect ratio."
+		hospital_source != null and hospital_source.texture.get_size() == Vector2(128, 80),
+		"Hospital sprite should import at one ground tile wide while preserving its aspect ratio."
 	)
 	_check(
-		hospital_source != null and hospital_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -68),
+		hospital_source != null and hospital_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -18),
 		"Hospital tile origin should align its baked sidewalk base to the map cell."
+	)
+	_check(
+		building_3_source != null and building_3_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 80),
+		"Building 3 atlas region should preserve its full one-tile-wide sprite."
+	)
+	_check(
+		building_3_source != null and building_3_source.texture.get_size() == Vector2(128, 80),
+		"Building 3 should import at one tile wide while preserving its aspect ratio."
+	)
+	_check(
+		building_3_source != null and building_3_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -16),
+		"Building 3 tile origin should align its ground base to the map cell."
+	)
+	_check(
+		building_4_source != null and building_4_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 74),
+		"Building 4 atlas region should preserve its full one-tile-wide sprite."
+	)
+	_check(
+		building_4_source != null and building_4_source.texture.get_size() == Vector2(128, 74),
+		"Building 4 should import at one tile wide while preserving its aspect ratio."
+	)
+	_check(
+		building_4_source != null and building_4_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -21),
+		"Building 4 tile origin should align its ground base to the map cell."
+	)
+	_check(
+		building_5_source != null and building_5_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 97),
+		"Building 5 atlas region should preserve its full one-tile-wide sprite."
+	)
+	_check(
+		building_5_source != null and building_5_source.texture.get_size() == Vector2(128, 97),
+		"Building 5 should import at one tile wide while preserving its aspect ratio."
+	)
+	_check(
+		building_5_source != null and building_5_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -34),
+		"Building 5 tile origin should align its ground base to the map cell."
+	)
+	_check(
+		building_6_source != null and building_6_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 80),
+		"Building 6 atlas region should preserve its full imported sprite."
+	)
+	_check(
+		building_6_source != null and building_6_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -8),
+		"Building 6 tile origin should align its ground base to the map cell."
+	)
+	_check(
+		building_6_source != null and building_6_source.get_tile_data(Vector2i.ZERO, 0).z_index == 1,
+		"Building 6 should render above ground tiles."
+	)
+	_check(
+		tree_1_source != null and tree_1_source.get_tile_texture_region(Vector2i.ZERO).size == Vector2i(128, 97),
+		"Tree 1 atlas region should preserve its full imported sprite."
+	)
+	_check(
+		tree_1_source != null and tree_1_source.texture.get_size() == Vector2(128, 97),
+		"Tree 1 should import at its full 128 × 97 px size."
+	)
+	_check(
+		tree_1_source != null and tree_1_source.get_tile_data(Vector2i.ZERO, 0).texture_origin == Vector2i(0, -19),
+		"Tree 1 tile origin should align its ground base to the map cell."
+	)
+	_check(
+		tree_1_source != null and tree_1_source.get_tile_data(Vector2i.ZERO, 0).z_index == 1,
+		"Tree 1 should render above ground tiles."
 	)
 	_check(
 		cafe_source != null and cafe_source.get_tile_data(Vector2i.ZERO, 0).z_index == 1,
