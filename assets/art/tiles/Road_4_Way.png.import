@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rdh6wvknrh6r"
-path="res://.godot/imported/Road_4_Way.png-6efb5896cdbdec1bb1c4a023ece22862.ctex"
+path="res://.godot/imported/Road_4_Way.png-8c1c3fb2f88399cfa567078a26581206.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/Road_4_Way.png"
-dest_files=["res://.godot/imported/Road_4_Way.png-6efb5896cdbdec1bb1c4a023ece22862.ctex"]
+source_file="res://assets/art/tiles/Road_4_Way.png"
+dest_files=["res://.godot/imported/Road_4_Way.png-8c1c3fb2f88399cfa567078a26581206.ctex"]
 
 [params]
 

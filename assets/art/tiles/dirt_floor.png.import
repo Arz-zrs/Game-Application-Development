@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddwns58l8xwdy"
-path="res://.godot/imported/dirt_floor.png-7f590368ec80cfeb751a07112dff56d3.ctex"
+path="res://.godot/imported/dirt_floor.png-338490a97808ab6e15e1011d7e4fc18a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/dirt_floor.png"
-dest_files=["res://.godot/imported/dirt_floor.png-7f590368ec80cfeb751a07112dff56d3.ctex"]
+source_file="res://assets/art/tiles/dirt_floor.png"
+dest_files=["res://.godot/imported/dirt_floor.png-338490a97808ab6e15e1011d7e4fc18a.ctex"]
 
 [params]
 

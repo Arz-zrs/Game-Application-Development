@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bttpavqgvpywh"
-path="res://.godot/imported/Building_3.png-3f26b6d000008f7cc5038c915dd4a95d.ctex"
+path="res://.godot/imported/Building_3.png-c85a76c8aeb608ba07ce1f4ccaf2207f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/Building_3.png"
-dest_files=["res://.godot/imported/Building_3.png-3f26b6d000008f7cc5038c915dd4a95d.ctex"]
+source_file="res://assets/art/tiles/Building_3.png"
+dest_files=["res://.godot/imported/Building_3.png-c85a76c8aeb608ba07ce1f4ccaf2207f.ctex"]
 
 [params]
 

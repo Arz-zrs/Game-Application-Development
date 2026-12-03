@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm166bp8bvw28"
-path="res://.godot/imported/Car_1_Front.png-2cae6c582ddabff37f60c670f4ff6b61.ctex"
+path="res://.godot/imported/Car_1_Front.png-c3f6112109d42ffb681b9655d35a4442.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/Car_1_Front.png"
-dest_files=["res://.godot/imported/Car_1_Front.png-2cae6c582ddabff37f60c670f4ff6b61.ctex"]
+source_file="res://assets/art/tiles/Car_1_Front.png"
+dest_files=["res://.godot/imported/Car_1_Front.png-c3f6112109d42ffb681b9655d35a4442.ctex"]
 
 [params]
 
