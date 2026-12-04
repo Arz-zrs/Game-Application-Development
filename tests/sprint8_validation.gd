@@ -108,13 +108,24 @@ func _validate_stage_timers() -> void:
 	_check(stage.tutorial_overlay.z_index > 10, "Tutorial overlay should stay above stage HUD controls.")
 	_check(stage.tutorial_overlay.mouse_filter == Control.MOUSE_FILTER_STOP, "Tutorial overlay should capture pointer input.")
 	_check(stage.tutorial_next_button.custom_minimum_size.x >= 150.0, "Tutorial dialog buttons should provide readable horizontal padding.")
+	_check(
+		stage.tutorial_next_button.pressed.is_connected(stage._on_tutorial_next_pressed),
+		"Tutorial Next button should be connected to its handler."
+	)
 	_check(stage.stage_runtime.activities.size() == 3, "Level 0 should reuse Stage 1's activities.")
 	var tutorial_stage_time: float = stage.stage_runtime.stage_remaining
 	stage.call("_process", 3.0)
 	_check(is_equal_approx(stage.stage_runtime.stage_remaining, tutorial_stage_time), "Stage timer should pause while the tutorial is open.")
-	stage.call("_on_tutorial_next_pressed")
+	stage.tutorial_next_button.pressed.emit()
 	_check(stage.tutorial_step == 1, "Tutorial Next should advance to the next instruction.")
-	stage.call("_on_tutorial_previous_pressed")
+	stage.tutorial_skip_button.pressed.emit()
+	_check(not stage.tutorial_overlay.visible, "Tutorial Skip button should close the tutorial.")
+	stage.call("_open_tutorial")
+	stage.tutorial_previous_button.pressed.emit()
+	_check(stage.tutorial_step == 0, "Tutorial Previous should remain on the first step.")
+	stage.tutorial_next_button.pressed.emit()
+	_check(stage.tutorial_step == 1, "Tutorial Next button should still advance after reopening the tutorial.")
+	stage.tutorial_previous_button.pressed.emit()
 	_check(stage.tutorial_step == 0, "Tutorial Previous should return to the prior instruction.")
 	var tutorial_stars: int = tutorial_state.stars
 	var tutorial_unlocked: bool = tutorial_state.unlocked
@@ -212,8 +223,8 @@ func _validate_stage_timers() -> void:
 func _validate_activity_time_limits(stage: Node, stage_name: String) -> void:
 	for activity in stage.stage_runtime.activities:
 		_check(
-			activity.config.mini_game_duration >= 15.0 and activity.config.mini_game_duration <= 20.0,
-			"%s mini-game timers should be between 15 and 20 seconds." % stage_name
+			is_equal_approx(activity.config.mini_game_duration, 30.0),
+			"%s mini-game timers should be 30 seconds." % stage_name
 		)
 
 func _validate_countdown_signals() -> void:
