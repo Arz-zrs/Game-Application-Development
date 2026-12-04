@@ -70,6 +70,7 @@ const ACTIVE_STAR_TEXTURE: Texture2D = preload("res://assets/art/UI/Win_Lose_UI/
 const INACTIVE_STAR_TEXTURE: Texture2D = preload("res://assets/art/UI/Win_Lose_UI/star 2.png")
 const ACTIVITY_POPUP_TEXTURE: Texture2D = preload("res://assets/art/notif/notif level.png")
 const SORTING_POPUP_TEXTURE: Texture2D = preload("res://assets/art/notif/garbage.png")
+const GAMEPLAY_BGM: AudioStream = preload("res://assets/audio/music/BGM GAMEPLAY.ogg")
 
 func _create_stage_config() -> Resource:
 	var stage_number: int = 1
@@ -462,7 +463,13 @@ func _start_bonus_session() -> void:
 
 func _on_bonus_finished(total_bonus: int) -> void:
 	stage_runtime.bonus_points = total_bonus
+	var music_controller: Node = get_tree().root.get_node_or_null(^"ProjectMusicController")
+	if music_controller and music_controller.has_method(&"play_stream"):
+		music_controller.play_stream(GAMEPLAY_BGM)
 	if is_instance_valid(bonus_session):
+		var bonus_bgm: AudioStreamPlayer = bonus_session.get_node_or_null("BackgroundMusicPlayer")
+		if bonus_bgm:
+			bonus_bgm.stop()
 		bonus_session.queue_free()
 	bonus_session = null
 	_show_final_result(stage_runtime.get_star_count())
