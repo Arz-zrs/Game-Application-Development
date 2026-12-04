@@ -30,6 +30,7 @@ var bubble_buttons: Dictionary = {}
 @onready var tutorial_skip_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialSkipButton")
 @onready var tutorial_previous_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialPreviousButton")
 @onready var tutorial_next_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialNextButton")
+@onready var skip_tutorial_button: Button = get_node_or_null("SkipTutorialButton")
 @onready var skip_tutorial_confirmation: ConfirmationDialog = get_node_or_null("SkipTutorialConfirmation")
 
 var mini_game_remaining: float = 0.0
@@ -223,10 +224,23 @@ func _spawn_next_bubble() -> void:
 
 func _create_bubble(activity) -> void:
 	var button := Button.new()
-	button.text = "!"
+	button.text = ""
 	button.z_index = 1
 	button.tooltip_text = activity.config.title
-	button.custom_minimum_size = Vector2(52, 52)
+	var normal_style := StyleBoxTexture.new()
+	normal_style.texture = ACTIVITY_POPUP_TEXTURE
+	var hover_style := StyleBoxTexture.new()
+	hover_style.texture = ACTIVITY_POPUP_TEXTURE
+	hover_style.modulate_color = Color(1.08, 1.08, 1.08, 1.0)
+	var pressed_style := StyleBoxTexture.new()
+	pressed_style.texture = ACTIVITY_POPUP_TEXTURE
+	pressed_style.modulate_color = Color(0.9, 0.9, 0.9, 1.0)
+	button.add_theme_stylebox_override("normal", normal_style)
+	button.add_theme_stylebox_override("hover", hover_style)
+	button.add_theme_stylebox_override("pressed", pressed_style)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	button.custom_minimum_size = Vector2(96, 96)
+	button.size = Vector2(96, 96)
 	button.position = activity.config.map_position * bubble_layer.size - button.custom_minimum_size * 0.5
 	button.pressed.connect(_open_activity_popup.bind(activity))
 	bubble_layer.add_child(button)
@@ -290,6 +304,7 @@ func _on_popup_start_pressed() -> void:
 	mini_game_remaining = selected_activity.config.mini_game_duration
 	mini_game_timer_label.text = "Mini-game time: %02d" % ceili(mini_game_remaining)
 	mini_game_active = true
+	_set_skip_tutorial_button_visible(false)
 	mini_game_panel.show()
 
 func _start_trash_collector() -> void:
@@ -340,8 +355,13 @@ func _start_save_the_water() -> void:
 	_add_active_mini_game()
 	mini_game_active = true
 
+func _set_skip_tutorial_button_visible(should_show: bool) -> void:
+	if skip_tutorial_button:
+		skip_tutorial_button.visible = should_show and _is_tutorial_level() and not stage_ending_started
+
 func _add_active_mini_game() -> void:
 	active_mini_game.z_index = 3
+	_set_skip_tutorial_button_visible(false)
 	add_child(active_mini_game)
 
 func _on_real_mini_game_finished(result: int, _remaining_time: float, _correct_actions: int, _errors: int) -> void:
@@ -353,6 +373,7 @@ func _on_real_mini_game_finished(result: int, _remaining_time: float, _correct_a
 	selected_activity = null
 	if completed_activity and not completed_activity.resolved:
 		_resolve_activity(completed_activity, result)
+	_set_skip_tutorial_button_visible(true)
 
 func _on_real_mini_game_closed() -> void:
 	if selected_activity:
@@ -361,6 +382,7 @@ func _on_real_mini_game_closed() -> void:
 	selected_activity = null
 	active_mini_game = null
 	mini_game_active = false
+	_set_skip_tutorial_button_visible(true)
 
 func _on_return_placeholder_pressed() -> void:
 	if selected_activity:
@@ -368,6 +390,7 @@ func _on_return_placeholder_pressed() -> void:
 	mini_game_active = false
 	mini_game_panel.hide()
 	selected_activity = null
+	_set_skip_tutorial_button_visible(true)
 
 func _on_finish_placeholder_pressed() -> void:
 	_finish_placeholder_activity(true)
@@ -386,6 +409,7 @@ func _finish_placeholder_activity(_success: bool) -> void:
 	mini_game_active = false
 	mini_game_panel.hide()
 	selected_activity = null
+	_set_skip_tutorial_button_visible(true)
 
 func _resolve_activity(activity, result: int) -> void:
 	var button: Button = bubble_buttons.get(activity.config.id)
@@ -404,6 +428,7 @@ func _end_stage() -> void:
 	if stage_ending_started:
 		return
 	stage_ending_started = true
+	_set_skip_tutorial_button_visible(false)
 	stage_runtime.stage_remaining = max(stage_runtime.stage_remaining, 0.0)
 	mini_game_active = false
 	selected_activity = null
