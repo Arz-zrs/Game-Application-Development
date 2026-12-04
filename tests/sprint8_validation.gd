@@ -107,6 +107,7 @@ func _validate_stage_timers() -> void:
 	_check(stage.tutorial_overlay.visible, "Level 0 tutorial should open automatically.")
 	_check(stage.tutorial_overlay.z_index > 10, "Tutorial overlay should stay above stage HUD controls.")
 	_check(stage.tutorial_overlay.mouse_filter == Control.MOUSE_FILTER_STOP, "Tutorial overlay should capture pointer input.")
+	_check(stage.tutorial_next_button.custom_minimum_size.x >= 150.0, "Tutorial dialog buttons should provide readable horizontal padding.")
 	_check(stage.stage_runtime.activities.size() == 3, "Level 0 should reuse Stage 1's activities.")
 	var tutorial_stage_time: float = stage.stage_runtime.stage_remaining
 	stage.call("_process", 3.0)

@@ -97,16 +97,28 @@ theme_override_constants/separation = 12
 [node name="TutorialSkipButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="0" unique_id=1494392779]
 layout_mode = 2
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(150, 48)
+theme_override_font_sizes/font_size = 18
+theme_override_constants/content_margin_left = 16
+theme_override_constants/content_margin_right = 16
 text = "Skip"
 
 [node name="TutorialPreviousButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="1" unique_id=36512416]
 layout_mode = 2
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(150, 48)
+theme_override_font_sizes/font_size = 18
+theme_override_constants/content_margin_left = 16
+theme_override_constants/content_margin_right = 16
 text = "Previous"
 
 [node name="TutorialNextButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="2" unique_id=198981992]
 layout_mode = 2
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(150, 48)
+theme_override_font_sizes/font_size = 18
+theme_override_constants/content_margin_left = 16
+theme_override_constants/content_margin_right = 16
 text = "Next"
 
 [node name="TutorialProfile" type="TextureRect" parent="TutorialOverlay" index="2"]
@@ -133,17 +145,20 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -672.0
 offset_top = 22.0
-offset_right = -496.0
+offset_right = -456.0
 offset_bottom = 64.0
+custom_minimum_size = Vector2(216, 42)
 grow_horizontal = 0
 text = "Skip Tutorial"
 
 [node name="SkipTutorialConfirmation" type="ConfirmationDialog" parent="." index="10" unique_id=1039991137]
 oversampling_override = 1.0
 title = "Skip Tutorial"
-size = Vector2i(332, 100)
+size = Vector2i(420, 160)
+always_on_top = true
+exclusive = true
+cancel_button_text = "Cancel"
 ok_button_text = "Skip"
 dialog_text = "Skip the tutorial and continue to Level 1?"
 
 [connection signal="pressed" from="SkipTutorialButton" to="." method="_on_skip_tutorial_pressed"]
-[connection signal="confirmed" from="SkipTutorialConfirmation" to="." method="_on_skip_tutorial_confirmed"]

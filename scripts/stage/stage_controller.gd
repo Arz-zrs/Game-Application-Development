@@ -88,6 +88,8 @@ func _ready() -> void:
 		tutorial_previous_button.pressed.connect(_on_tutorial_previous_pressed)
 	if tutorial_next_button:
 		tutorial_next_button.pressed.connect(_on_tutorial_next_pressed)
+	if skip_tutorial_confirmation:
+		skip_tutorial_confirmation.confirmed.connect(_on_skip_tutorial_confirmed)
 	_build_stage()
 
 func _build_stage() -> void:
@@ -164,7 +166,13 @@ func _update_tutorial() -> void:
 
 func _on_skip_tutorial_pressed() -> void:
 	if skip_tutorial_confirmation:
-		skip_tutorial_confirmation.popup_centered()
+		var ok_button := skip_tutorial_confirmation.get_ok_button()
+		var cancel_button := skip_tutorial_confirmation.get_cancel_button()
+		ok_button.custom_minimum_size = Vector2(120.0, 42.0)
+		cancel_button.custom_minimum_size = Vector2(120.0, 42.0)
+		ok_button.add_theme_font_size_override("font_size", 18)
+		cancel_button.add_theme_font_size_override("font_size", 18)
+		skip_tutorial_confirmation.popup_centered(Vector2i(420, 160))
 
 func _on_skip_tutorial_confirmed() -> void:
 	if level_state:
