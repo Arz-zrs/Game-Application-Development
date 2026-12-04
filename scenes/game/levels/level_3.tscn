@@ -19,23 +19,23 @@ content_margin_top = 0.0
 content_margin_right = 8.0
 content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup_button_hover"]
-content_margin_left = 8.0
-content_margin_top = 0.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 0.96, 0.85, 0.32)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup_button_pressed"]
 content_margin_left = 8.0
 content_margin_top = 2.0
 content_margin_right = 8.0
 content_margin_bottom = 2.0
 bg_color = Color(0.35, 0.2, 0.1, 0.22)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup_button_hover"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.96, 0.85, 0.32)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -133,13 +133,14 @@ expand_mode = 1
 
 [node name="StageScoreLabel" type="Label" parent="TopHud" unique_id=1094171021]
 unique_name_in_owner = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -195.0
-offset_top = 44.0
+offset_top = 54.0
 offset_right = -12.0
-offset_bottom = 71.0
+offset_bottom = 81.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
@@ -148,13 +149,14 @@ horizontal_alignment = 1
 
 [node name="StarIcon1" type="TextureRect" parent="TopHud" unique_id=366597593]
 unique_name_in_owner = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -141.0
-offset_top = 16.0
+offset_top = 26.0
 offset_right = -119.0
-offset_bottom = 38.0
+offset_bottom = 48.0
 grow_horizontal = 0
 mouse_filter = 2
 texture = ExtResource("8_star_inactive")
@@ -162,13 +164,14 @@ expand_mode = 1
 
 [node name="StarIcon2" type="TextureRect" parent="TopHud" unique_id=1312252172]
 unique_name_in_owner = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -114.0
-offset_top = 16.0
+offset_top = 26.0
 offset_right = -92.0
-offset_bottom = 38.0
+offset_bottom = 48.0
 grow_horizontal = 0
 mouse_filter = 2
 texture = ExtResource("8_star_inactive")
@@ -176,13 +179,14 @@ expand_mode = 1
 
 [node name="StarIcon3" type="TextureRect" parent="TopHud" unique_id=1132033915]
 unique_name_in_owner = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -87.0
-offset_top = 16.0
+offset_top = 26.0
 offset_right = -65.0
-offset_bottom = 38.0
+offset_bottom = 48.0
 grow_horizontal = 0
 mouse_filter = 2
 texture = ExtResource("8_star_inactive")
@@ -301,8 +305,8 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxEmpty_popup_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_popup_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_popup_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_popup_button_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_popup_button")
 theme_override_styles/focus = SubResource("StyleBoxFlat_popup_button_focus")
 text = "Close"
@@ -312,8 +316,8 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxEmpty_popup_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_popup_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_popup_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_popup_button_hover")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_popup_button")
 theme_override_styles/focus = SubResource("StyleBoxFlat_popup_button_focus")
 text = "Start"
