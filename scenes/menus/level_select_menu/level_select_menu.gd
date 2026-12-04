@@ -8,6 +8,8 @@ const LEVEL_PATHS: Array[String] = [
 	"res://scenes/game/levels/level_3.tscn",
 ]
 const TUTORIAL_PATH: String = "res://scenes/game/levels/level_0.tscn"
+const ACTIVE_STAR_TEXTURE: Texture2D = preload("res://assets/art/UI/Win_Lose_UI/star.png")
+const INACTIVE_STAR_TEXTURE: Texture2D = preload("res://assets/art/UI/Win_Lose_UI/star 2.png")
 
 @onready var tutorial_button: Button = $Map/TutorialButton
 @onready var level_buttons: Array[Button] = [
@@ -46,17 +48,19 @@ func _apply_unlocks() -> void:
 			GameState.get_level_state(level_path)
 
 func _apply_stars() -> void:
-	_set_star_group(star_groups[0], 0)
+	_set_star_group(star_groups[0], 0, false)
 	for index in range(LEVEL_PATHS.size()):
-		_set_star_group(star_groups[index + 1], GameState.get_level_stars(LEVEL_PATHS[index]))
+		_set_star_group(star_groups[index + 1], GameState.get_level_stars(LEVEL_PATHS[index]), true)
 
-func _set_star_group(group: Node2D, star_count: int) -> void:
+func _set_star_group(group: Node2D, star_count: int, show_inactive: bool = true) -> void:
 	var stars: Array[Sprite2D] = []
 	for child in group.get_children():
 		if child is Sprite2D:
 			stars.append(child)
 	for index in range(stars.size()):
-		stars[index].visible = index < star_count
+		var earned: bool = index < star_count
+		stars[index].texture = ACTIVE_STAR_TEXTURE if earned else INACTIVE_STAR_TEXTURE
+		stars[index].visible = earned or show_inactive
 
 func _on_tutorial_pressed() -> void:
 	var level_state: LevelState = GameState.get_level_state(TUTORIAL_PATH)
