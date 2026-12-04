@@ -27,6 +27,7 @@ var bubble_buttons: Dictionary = {}
 @onready var tutorial_title: Label = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/TutorialTitle")
 @onready var tutorial_body: Label = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/TutorialBody")
 @onready var tutorial_step_label: Label = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/TutorialStepLabel")
+@onready var tutorial_skip_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialSkipButton")
 @onready var tutorial_previous_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialPreviousButton")
 @onready var tutorial_next_button: Button = get_node_or_null("TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialNextButton")
 @onready var skip_tutorial_confirmation: ConfirmationDialog = get_node_or_null("SkipTutorialConfirmation")
@@ -81,6 +82,12 @@ func _create_stage_config() -> Resource:
 
 func _ready() -> void:
 	super._ready()
+	if tutorial_skip_button:
+		tutorial_skip_button.pressed.connect(_on_tutorial_skip_pressed)
+	if tutorial_previous_button:
+		tutorial_previous_button.pressed.connect(_on_tutorial_previous_pressed)
+	if tutorial_next_button:
+		tutorial_next_button.pressed.connect(_on_tutorial_next_pressed)
 	_build_stage()
 
 func _build_stage() -> void:

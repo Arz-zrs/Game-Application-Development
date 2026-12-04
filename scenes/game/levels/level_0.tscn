@@ -9,7 +9,8 @@ next_level_path = "res://scenes/game/levels/level_1.tscn"
 
 [node name="TutorialOverlay" type="Control" parent="." index="5" unique_id=1645984298]
 visible = false
-z_index = 2
+z_index = 20
+mouse_filter = 0
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,6 +28,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.72)
 
 [node name="TutorialPanel" type="Control" parent="TutorialOverlay" index="1" unique_id=588384259]
+mouse_filter = 0
 layout_mode = 1
 anchors_preset = 12
 anchor_left = 0.5
@@ -124,7 +126,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="SkipTutorialButton" type="Button" parent="." index="9" unique_id=1098670515]
-z_index = 3
+z_index = 21
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -143,8 +145,5 @@ size = Vector2i(332, 100)
 ok_button_text = "Skip"
 dialog_text = "Skip the tutorial and continue to Level 1?"
 
-[connection signal="pressed" from="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialSkipButton" to="." method="_on_tutorial_skip_pressed"]
-[connection signal="pressed" from="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialPreviousButton" to="." method="_on_tutorial_previous_pressed"]
-[connection signal="pressed" from="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialNextButton" to="." method="_on_tutorial_next_pressed"]
 [connection signal="pressed" from="SkipTutorialButton" to="." method="_on_skip_tutorial_pressed"]
 [connection signal="confirmed" from="SkipTutorialConfirmation" to="." method="_on_skip_tutorial_confirmed"]

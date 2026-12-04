@@ -9,8 +9,6 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pause_menu"]
 texture = ExtResource("5_pause_art")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pause_button"]
-
 [node name="PauseMenu" unique_id=156357199 instance=ExtResource("1_yn032")]
 process_mode = 3
 custom_minimum_size = Vector2(340, 442)
@@ -37,45 +35,25 @@ size_flags_vertical = 3
 
 [node name="CloseButton" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="0" unique_id=314526102]
 text = "Resume"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_pause_button")
 
 [node name="RestartButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="1" unique_id=1371657172]
 layout_mode = 2
 text = "Restart"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_pause_button")
 
 [node name="OptionsButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="2" unique_id=1126383675]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Options"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_pause_button")
 
 [node name="MainMenuButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="3" unique_id=928043706]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Main Menu"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_pause_button")
 
 [node name="ExitButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="4" unique_id=1398257582]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Exit Game"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pause_button")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_pause_button")
 
 [node name="RestartConfirmation" parent="." index="1" unique_id=1405814931 instance=ExtResource("4_6lma4")]
 unique_name_in_owner = true

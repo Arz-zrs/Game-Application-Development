@@ -105,6 +105,8 @@ func _validate_stage_timers() -> void:
 	_validate_stage_ground(stage)
 	_validate_activity_time_limits(stage, "Level 0")
 	_check(stage.tutorial_overlay.visible, "Level 0 tutorial should open automatically.")
+	_check(stage.tutorial_overlay.z_index > 10, "Tutorial overlay should stay above stage HUD controls.")
+	_check(stage.tutorial_overlay.mouse_filter == Control.MOUSE_FILTER_STOP, "Tutorial overlay should capture pointer input.")
 	_check(stage.stage_runtime.activities.size() == 3, "Level 0 should reuse Stage 1's activities.")
 	var tutorial_stage_time: float = stage.stage_runtime.stage_remaining
 	stage.call("_process", 3.0)
@@ -818,6 +820,7 @@ func _validate_bonus_balloon_lifetime() -> void:
 
 func _validate_scene_loads() -> void:
 	var scene_paths: Array[String] = [
+		"res://scenes/opening/opening.tscn",
 		"res://scenes/menus/main_menu/main_menu.tscn",
 		"res://scenes/menus/level_select_menu/level_select_menu.tscn",
 		"res://scenes/game/levels/level_0.tscn",
