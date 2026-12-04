@@ -103,6 +103,7 @@ func _validate_stage_timers() -> void:
 		GlobalState.save()
 		return
 	_validate_stage_ground(stage)
+	_validate_activity_time_limits(stage, "Level 0")
 	_check(stage.tutorial_overlay.visible, "Level 0 tutorial should open automatically.")
 	_check(stage.stage_runtime.activities.size() == 3, "Level 0 should reuse Stage 1's activities.")
 	var tutorial_stage_time: float = stage.stage_runtime.stage_remaining
@@ -164,13 +165,33 @@ func _validate_stage_timers() -> void:
 	var stage_two = await _instantiate_scene("res://scenes/game/levels/level_2.tscn")
 	if stage_two:
 		_validate_stage_ground(stage_two)
+		_validate_activity_time_limits(stage_two, "Stage 2")
 		_check(stage_two.stage_runtime.activities.size() == 4, "Stage 2 should configure four activity types.")
 		_check(stage_two.stage_runtime.config.stage_duration == 210.0, "Stage 2 should use its configured duration.")
+		_check(stage_two.stage_time_progress.max_value == 210.0, "Stage 2 timer meter should use the configured stage duration.")
+		_check(stage_two.stage_time_progress.anchor_left == 1.0, "Stage timer meter should be anchored to the right edge.")
+		_check(stage_two.get_node_or_null("TopHud/StarLabel") == null, "Scoreboard should show stars without a text label.")
+		stage_two.stage_runtime.stage_remaining = 105.0
+		stage_two.call("_update_hud")
+		_check(is_equal_approx(stage_two.stage_time_progress.value, 105.0), "Stage 2 timer meter should track remaining stage time.")
+		_check(stage_two.stage_score_label.text == "0", "Scoreboard should show the point total without a label.")
+		_check(stage_two.star_icon_1.texture.resource_path.get_file() == "star 2.png", "Zero stars should use the inactive star art.")
+		stage_two.stage_runtime.mini_game_points = 300
+		stage_two.call("_update_hud")
+		_check(stage_two.stage_score_label.text == "300", "Scoreboard should show the updated point total as a number.")
+		_check(stage_two.star_icon_1.texture.resource_path.get_file() == "star.png", "Earned stars should use the active star art.")
+		_check(stage_two.star_icon_2.texture.resource_path.get_file() == "star.png", "The second earned star should use the active star art.")
+		_check(stage_two.star_icon_3.texture.resource_path.get_file() == "star 2.png", "Un-earned stars should use the inactive star art.")
+		stage_two.call("_open_activity_popup", stage_two.stage_runtime.activities[1])
+		_check(stage_two.popup_illustration.texture.resource_path.get_file() == "garbage.png", "Waste Sorting popup should use the sorting illustration.")
+		stage_two.call("_open_activity_popup", stage_two.stage_runtime.activities[0])
+		_check(stage_two.popup_illustration.texture.resource_path.get_file() == "notif level.png", "Other activity popups should use the notification illustration.")
 		await _remove_scene(stage_two)
 
 	var stage_three = await _instantiate_scene("res://scenes/game/levels/level_3.tscn")
 	if stage_three:
 		_validate_stage_ground(stage_three)
+		_validate_activity_time_limits(stage_three, "Stage 3")
 		_check(stage_three.stage_runtime.activities.size() == 5, "Stage 3 should include all five activity types.")
 		_check(stage_three.stage_runtime.config.stage_duration == 240.0, "Stage 3 should use its configured duration.")
 		await _remove_scene(stage_three)
@@ -184,6 +205,13 @@ func _validate_stage_timers() -> void:
 		main_stage.call("_process", 1.0)
 		_check(is_equal_approx(main_stage.stage_runtime.stage_remaining, main_stage_time - 1.0), "Level 1 should run without opening the tutorial.")
 		await _remove_scene(main_stage)
+
+func _validate_activity_time_limits(stage: Node, stage_name: String) -> void:
+	for activity in stage.stage_runtime.activities:
+		_check(
+			activity.config.mini_game_duration >= 15.0 and activity.config.mini_game_duration <= 20.0,
+			"%s mini-game timers should be between 15 and 20 seconds." % stage_name
+		)
 
 func _validate_countdown_signals() -> void:
 	var timer_script: GDScript = load("res://scripts/timers/countdown_timer.gd")

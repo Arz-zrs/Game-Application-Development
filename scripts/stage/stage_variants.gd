@@ -43,7 +43,7 @@ func create_config(stage_number: int) -> Resource:
 			"Save the Water",
 		][activity_types[index]]
 		activity.bubble_duration = 40.0
-		activity.mini_game_duration = 35.0 + index * 2.0
+		activity.mini_game_duration = 15.0 + index * 1.25
 		activity.max_errors = 3 if activity_types[index] in [1, 3] else 0
 		activity.awesome_max_errors = 1 if activity_types[index] in [1, 3] else 0
 		activity.great_points = 100

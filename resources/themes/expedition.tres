@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://5liep5thr35q"]
 
+[ext_resource type="FontFile" uid="uid://x11uqpwqub1y" path="res://assets/fonts/Feather Bold.ttf" id="1_feather_bold"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0sbc"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -87,9 +89,16 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 
 [resource]
+default_font = ExtResource("1_feather_bold")
+default_font_size = 18
+Button/colors/font_color = Color(0.282353, 0.231067, 0.227161, 1)
+Button/colors/font_disabled_color = Color(0.466529, 0.360525, 0.333165, 1)
+Button/colors/font_hover_color = Color(0.133364, 0.133364, 0.133364, 1)
+Button/colors/font_pressed_color = Color(0.133364, 0.133364, 0.133364, 1)
 Button/styles/hover = SubResource("StyleBoxFlat_g0sbc")
 Button/styles/normal = SubResource("StyleBoxFlat_krvwn")
 Button/styles/pressed = SubResource("StyleBoxFlat_gfyr3")
+Label/colors/font_color = Color(0.282353, 0.231067, 0.227161, 1)
 Panel/styles/panel = SubResource("StyleBoxFlat_tytr8")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_tytr8")
 TabContainer/styles/panel = SubResource("StyleBoxFlat_tytr8")

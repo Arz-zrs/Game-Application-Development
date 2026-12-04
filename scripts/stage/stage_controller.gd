@@ -6,13 +6,17 @@ var selected_activity
 var bubble_buttons: Dictionary = {}
 
 @onready var stage_timer_label: Label = %StageTimerLabel
+@onready var stage_time_progress: TextureProgressBar = %StageTimeProgress
 @onready var stage_score_label: Label = %StageScoreLabel
-@onready var star_label: Label = %StarLabel
+@onready var star_icon_1: TextureRect = %StarIcon1
+@onready var star_icon_2: TextureRect = %StarIcon2
+@onready var star_icon_3: TextureRect = %StarIcon3
 @onready var bubble_layer: Control = %BubbleLayer
 @onready var activity_popup: PanelContainer = %ActivityPopup
 @onready var popup_title: Label = %PopupTitle
 @onready var popup_objective: Label = %PopupObjective
 @onready var popup_bubble_timer: Label = %PopupBubbleTimer
+@onready var popup_illustration: TextureRect = %PopupIllustration
 @onready var mini_game_panel: PanelContainer = %MiniGamePanel
 @onready var mini_game_title: Label = %MiniGameTitle
 @onready var mini_game_objective: Label = %MiniGameObjective
@@ -60,6 +64,10 @@ const TUTORIAL_STEPS: Array[Dictionary] = [
 		"body": "This tutorial uses the Stage 1 map and its real activities. After you begin, select the Trash Collector bubble to try your first activity. Use Skip Tutorial to go straight to Level 1.",
 	},
 ]
+const ACTIVE_STAR_TEXTURE: Texture2D = preload("res://assets/art/UI/Win_Lose_UI/star.png")
+const INACTIVE_STAR_TEXTURE: Texture2D = preload("res://assets/art/UI/Win_Lose_UI/star 2.png")
+const ACTIVITY_POPUP_TEXTURE: Texture2D = preload("res://assets/art/notif/notif level.png")
+const SORTING_POPUP_TEXTURE: Texture2D = preload("res://assets/art/notif/garbage.png")
 
 func _create_stage_config() -> Resource:
 	var stage_number: int = 1
@@ -80,6 +88,7 @@ func _build_stage() -> void:
 	var runtime_script: GDScript = load("res://scripts/stage/stage_runtime.gd")
 	stage_runtime = runtime_script.new(config)
 	%StageTitle.text = "Tutorial - Banjarmasin" if _is_tutorial_level() else config.stage_title
+	stage_time_progress.max_value = config.stage_duration
 	activity_popup.hide()
 	mini_game_panel.hide()
 	stage_result.hide()
@@ -181,8 +190,12 @@ func _close_tutorial() -> void:
 
 func _update_hud() -> void:
 	stage_timer_label.text = "Stage time: %02d" % ceili(stage_runtime.stage_remaining)
-	stage_score_label.text = "Points: %d" % stage_runtime.mini_game_points
-	star_label.text = "Stars: %d" % stage_runtime.get_star_count()
+	stage_time_progress.value = stage_runtime.stage_remaining
+	stage_score_label.text = str(stage_runtime.mini_game_points)
+	var star_count: int = stage_runtime.get_star_count()
+	star_icon_1.texture = ACTIVE_STAR_TEXTURE if star_count >= 1 else INACTIVE_STAR_TEXTURE
+	star_icon_2.texture = ACTIVE_STAR_TEXTURE if star_count >= 2 else INACTIVE_STAR_TEXTURE
+	star_icon_3.texture = ACTIVE_STAR_TEXTURE if star_count >= 3 else INACTIVE_STAR_TEXTURE
 
 func _spawn_next_bubble() -> void:
 	if stage_runtime.get_available_count() >= stage_runtime.config.max_active_bubbles:
@@ -211,6 +224,11 @@ func _open_activity_popup(activity) -> void:
 	popup_title.text = activity.config.title
 	popup_objective.text = _get_objective(activity.config)
 	popup_bubble_timer.text = "Activity time: %02d" % ceili(activity.bubble_remaining)
+	popup_illustration.texture = (
+		SORTING_POPUP_TEXTURE
+		if activity.config.mini_game_type == 1
+		else ACTIVITY_POPUP_TEXTURE
+	)
 	activity_popup.show()
 
 func _get_objective(config) -> String:

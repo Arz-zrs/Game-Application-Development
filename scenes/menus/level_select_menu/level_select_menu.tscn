@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" uid="uid://ddhmthgcoercx" path="res://scenes/menus/level_select_menu/level_select_menu.gd" id="1_select"]
 [ext_resource type="Texture2D" uid="uid://dpmh6absyot5g" path="res://assets/textures/Background.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/art/UI/Select Level/Select Level.png" id="3_level_button"]
+[ext_resource type="Texture2D" path="res://assets/art/UI/Select Level/button back.png" id="4_back_button"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_star"]
 size = Vector2(32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_level_button"]
+texture = ExtResource("3_level_button")
+texture_margin_left = 20.0
+texture_margin_top = 18.0
+texture_margin_right = 20.0
+texture_margin_bottom = 18.0
 
 [node name="LevelSelectMenu" type="Control" unique_id=1063480824]
 layout_mode = 3
@@ -41,6 +50,10 @@ offset_top = 250.0
 offset_right = 220.0
 offset_bottom = 330.0
 text = "Tutorial"
+theme_override_styles/normal = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_level_button")
 
 [node name="TutorialStars" type="Node2D" parent="Map" unique_id=2030993180]
 position = Vector2(150, 348)
@@ -63,6 +76,10 @@ offset_top = 250.0
 offset_right = 440.0
 offset_bottom = 330.0
 text = "Level 1"
+theme_override_styles/normal = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_level_button")
 
 [node name="Level1Stars" type="Node2D" parent="Map" unique_id=627527157]
 position = Vector2(370, 348)
@@ -85,6 +102,10 @@ offset_top = 250.0
 offset_right = 660.0
 offset_bottom = 330.0
 text = "Level 2"
+theme_override_styles/normal = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_level_button")
 
 [node name="Level2Stars" type="Node2D" parent="Map" unique_id=34060601]
 position = Vector2(590, 348)
@@ -107,6 +128,10 @@ offset_top = 250.0
 offset_right = 880.0
 offset_bottom = 330.0
 text = "Level 3"
+theme_override_styles/normal = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_level_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_level_button")
 
 [node name="Level3Stars" type="Node2D" parent="Map" unique_id=14668046]
 position = Vector2(810, 348)
@@ -143,11 +168,16 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 25.0
-offset_top = -64.0
-offset_right = 145.0
-offset_bottom = -13.0
+offset_top = -90.0
+offset_right = 95.0
+offset_bottom = -20.0
 grow_vertical = 0
-text = "Back"
+flat = true
+icon = ExtResource("4_back_button")
+icon_alignment = 1
+expand_icon = true
+tooltip_text = "Back"
+theme_override_constants/icon_max_width = 70
 
 [connection signal="pressed" from="Map/TutorialButton" to="." method="_on_tutorial_pressed"]
 [connection signal="pressed" from="Map/Level1Button" to="." method="_on_level_pressed" binds= [0]]

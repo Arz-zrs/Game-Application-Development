@@ -1,13 +1,49 @@
 [gd_scene format=3 uid="uid://jmgfk1cnku56"]
 
 [ext_resource type="PackedScene" uid="uid://sikc02ddepyt" path="res://addons/maaacks_game_template/base/nodes/opening/opening.tscn" id="1_ke3tw"]
-[ext_resource type="Texture2D" uid="uid://bv1wsfeadqcss" path="res://assets/godot_engine_logo/logo_vertical_color_dark.png" id="2_yhkvs"]
+[ext_resource type="Texture2D" path="res://assets/textures/Asset 2.png" id="2_tidy_trails_logo"]
+[ext_resource type="Texture2D" uid="uid://dpmh6absyot5g" path="res://assets/textures/Background.png" id="3_intro_background"]
+[ext_resource type="Script" path="res://scripts/ui/brand_intro.gd" id="4_brand_intro"]
 
 [node name="Opening" unique_id=1930105641 instance=ExtResource("1_ke3tw")]
-images = Array[Texture2D]([ExtResource("2_yhkvs")])
+script = ExtResource("4_brand_intro")
+images = Array[Texture2D]([ExtResource("2_tidy_trails_logo")])
+fade_in_time = 0.55
+fade_out_time = 0.25
+visible_time = 1.5
+start_delay = 0.2
+end_delay = 0.2
 
 [node name="ImagesContainer" parent="." index="2" unique_id=1471559661]
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 64
+
+[node name="IntroBackground" type="TextureRect" parent="." index="0"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_intro_background")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipIntroButton" type="Button" parent="." index="4"]
+z_index = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -158.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 68.0
+grow_horizontal = 0
+text = "Skip Intro"
+
+[connection signal="pressed" from="SkipIntroButton" to="." method="_on_skip_pressed"]

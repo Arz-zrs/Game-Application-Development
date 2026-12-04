@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://wair2pg4tvbi"]
 
 [ext_resource type="PackedScene" uid="uid://ccve50drghao5" path="res://scenes/game/levels/level_1.tscn" id="1_level_1"]
+[ext_resource type="Texture2D" path="res://assets/art/Tutorial/Tutorial Background Text.png" id="2_tutorial_panel"]
+[ext_resource type="Texture2D" path="res://assets/art/Tutorial/Profil.png" id="3_tutorial_profile"]
 
 [node name="Level0Tutorial" unique_id=990627186 instance=ExtResource("1_level_1")]
 next_level_path = "res://scenes/game/levels/level_1.tscn"
@@ -24,51 +26,70 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.72)
 
-[node name="TutorialPanel" type="PanelContainer" parent="TutorialOverlay" index="1" unique_id=588384259]
+[node name="TutorialPanel" type="Control" parent="TutorialOverlay" index="1" unique_id=588384259]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 12
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -205.0
-offset_right = 300.0
-offset_bottom = 205.0
+anchor_bottom = 1.0
+offset_left = -364.0
+offset_top = -320.0
+offset_right = 364.0
+offset_bottom = -40.0
+grow_horizontal = 2
+
+[node name="PanelArt" type="TextureRect" parent="TutorialOverlay/TutorialPanel" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_tutorial_panel")
+expand_mode = 1
 
-[node name="Margin" type="MarginContainer" parent="TutorialOverlay/TutorialPanel" index="0" unique_id=761081914]
-layout_mode = 2
-theme_override_constants/margin_left = 24
+[node name="Margin" type="MarginContainer" parent="TutorialOverlay/TutorialPanel" index="1" unique_id=761081914]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_right = 124
+theme_override_constants/margin_bottom = 18
 
 [node name="VBox" type="VBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin" index="0" unique_id=1209018617]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 
 [node name="TutorialTitle" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="0" unique_id=1142343579]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+custom_minimum_size = Vector2(0, 36)
+theme_override_font_sizes/font_size = 26
 text = "Welcome to Tidy Trails"
 horizontal_alignment = 1
 
 [node name="TutorialBody" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="1" unique_id=933450012]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
 text = "Tutorial instructions"
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="TutorialStepLabel" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="2" unique_id=1071569567]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
 text = "Step 1 of 6"
 horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="3" unique_id=2126948770]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
 theme_override_constants/separation = 12
 
 [node name="TutorialSkipButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="0" unique_id=1494392779]
@@ -85,6 +106,22 @@ text = "Previous"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Next"
+
+[node name="TutorialProfile" type="TextureRect" parent="TutorialOverlay" index="2"]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 238.0
+offset_top = -442.0
+offset_right = 379.0
+offset_bottom = -301.0
+grow_horizontal = 2
+texture = ExtResource("3_tutorial_profile")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="SkipTutorialButton" type="Button" parent="." index="9" unique_id=1098670515]
 z_index = 3

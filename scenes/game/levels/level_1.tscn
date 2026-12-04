@@ -2,6 +2,20 @@
 
 [ext_resource type="Script" uid="uid://d2a8vcimg7l04" path="res://scenes/game/levels/level_1.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://b2khcn70r4uio" path="res://scenes/game/stages/stage_ground.tscn" id="2_ground"]
+[ext_resource type="Texture2D" uid="uid://cowapk4uucxas" path="res://assets/art/UI/Select Level/Name Stage_1.png" id="3_stage_name"]
+[ext_resource type="Texture2D" uid="uid://dasies2v3jj13" path="res://assets/art/UI/Select Level/Point Score and Stars background.png" id="4_score_background"]
+[ext_resource type="Texture2D" uid="uid://ceimvfwjo0hfx" path="res://assets/art/UI/Select Level/Bar Progress Time.png" id="5_time_background"]
+[ext_resource type="Texture2D" uid="uid://cjm12wiskye15" path="res://assets/art/UI/Select Level/Progress Bar Line.png" id="6_time_progress"]
+[ext_resource type="Texture2D" uid="uid://6erflp06x5go" path="res://assets/art/UI/Win_Lose_UI/star 2.png" id="8_star_inactive"]
+[ext_resource type="Texture2D" uid="uid://cbb4g6axeey1n" path="res://assets/art/UI/Choice UI/Ui for Choice.png" id="9_choice_ui"]
+[ext_resource type="Texture2D" uid="uid://1sjo2cxtc3g4" path="res://assets/art/notif/notif level.png" id="10_popup_activity"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_activity_popup"]
+texture = ExtResource("9_choice_ui")
+texture_margin_left = 26.0
+texture_margin_top = 24.0
+texture_margin_right = 26.0
+texture_margin_bottom = 28.0
 
 [node name="Level1" type="Control" unique_id=1468503000]
 layout_mode = 3
@@ -22,51 +36,152 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.92941177, 0.7254902, 0.5882353, 1)
 
-[node name="TopHudHeader" type="ColorRect" parent="." unique_id=1873415705]
-z_index = 3
-layout_mode = 0
-offset_left = 16.0
-offset_top = 10.0
-offset_right = 56.0
-offset_bottom = 50.0
-scale = Vector2(27.960003, 1.6800005)
-color = Color(0.5680057, 0.46002054, 0.39273965, 1)
-
 [node name="StageGround" parent="." unique_id=984822193 instance=ExtResource("2_ground")]
 tile_map_data = PackedByteArray("AAAMAAgABwAAAAAAAAAMAAcABwAAAAAAAAAMAAYABwAAAAAAAAAMAAUABwAAAAAAAAAMAAQABwAAAAAAAAAMAAMABwAAAAAAAAAMAAIABwAAAAAAAAAMAAEACAAAAAAAAAAMAAAABwAAAAAAAAAMAP//BwAAAAAAAAAMAP7/BwAAAAAAAAAMAP3/BwAAAAAAAAAMAPz/BwAAAAAAAAAMAPv/BwAAAAAAAAANAAgACAAAAAAAAAANAAcACAAAAAAAAAANAAYACAAAAAAAAAANAAUACAAAAAAAAAANAAQACAAAAAAAAAANAAMACAAAAAAAAAANAAIACAAAAAAAAAANAAEABwAAAAAAACANAAAACAAAAAAAAAANAP//CAAAAAAAAAANAP7/CAAAAAAAAAANAP3/CAAAAAAAAAANAPz/CAAAAAAAAAANAPv/CAAAAAAAAAAOAAEABwAAAAAAACALAAIACAAAAAAAAAALAAEABwAAAAAAACALAAAACAAAAAAAAAALAP//CAAAAAAAAAALAP7/IgAAAAAAAAAKAP7/DwAAAAAAAAAKAP3/DwAAAAAAAAAKAPz/DwAAAAAAAAAKAPv/DwAAAAAAAAALAPv/CAAAAAAAAAALAPr/CAAAAAAAAAALAPz/JQAAAAAAAAALAP3/JQAAAAAAAAAKAPr/DwAAAAAAAAAKAP//DwAAAAAAAAAKAAAACAAAAAAAAAAKAAEABwAAAAAAACAKAAIACAAAAAAAAAAKAAMADwAAAAAAAAAKAAQADwAAAAAAAAAKAAUADwAAAAAAAAAKAAYADwAAAAAAAAAKAAcADwAAAAAAAAAKAAgADwAAAAAAAAAKAAkADwAAAAAAAAAKAPn/DwAAAAAAAAAJAAIACAAAAAAAAAAJAAEABwAAAAAAACAJAAAACAAAAAAAAAAJAP//DwAAAAAAAAAFAP7/DwAAAAAAAAAEAP7/IwAAAAAAAAADAP7/BwAAAAAAAAACAP7/CAAAAAAAAAABAP7/BgAAAAAAAAAIAAIACAAAAAAAAAAHAAIACAAAAAAAAAAGAAIACAAAAAAAAAAFAAIACAAAAAAAAAAEAAIACAAAAAAAAAADAAIABwAAAAAAAAACAAIACAAAAAAAAAABAAIACAAAAAAAAAABAP//BgAAAAAAAAABAAAACAAAAAAAAAABAAEABwAAAAAAACAAAAIABgAAAAAAAAAAAAEABwAAAAAAACAAAAAABgAAAAAAAAAAAP//BgAAAAAAAAAAAP7/BgAAAAAAAAD//wEABwAAAAAAACD//wAABgAAAAAAAAD/////BgAAAAAAAAACAAEABwAAAAAAACADAAEACAAAAAAAAAAEAAEABwAAAAAAACAFAAEABwAAAAAAACAGAAEABwAAAAAAACAHAAEABwAAAAAAACAIAAEABwAAAAAAACAIAAAACAAAAAAAAAAIAP//DwAAAAAAAAAHAP//DwAAAAAAAAAGAP//DwAAAAAAAAAFAP//DwAAAAAAAAAEAP//IQAAAAAAAAADAP//BwAAAAAAAAACAP//CAAAAAAAAAACAAAACAAAAAAAAAADAAAABwAAAAAAAAAEAAAACAAAAAAAAAAGAAAACAAAAAAAAAAHAAAACAAAAAAAAAAFAAAACAAAAAAAAAAFAAMADwAAAAAAAAAEAAMAIwAAAAAAAAAFAAQADwAAAAAAAAAFAAUADwAAAAAAAAAFAAcADwAAAAAAAAADAAMABwAAAAAAAAACAAMACAAAAAAAAAADAAQABwAAAAAAAAAEAAQAIwAAAAAAAAAEAAUAIQAAAAAAAAAEAAYACAAAAAAAAAAQAAEABwAAAAAAACAPAAEABwAAAAAAACARAAIABgAAAAAAAAARAAEABwAAAAAAACARAAAABgAAAAAAAAASAAEABwAAAAAAACASAAIABgAAAAAAAAARAAMABgAAAAAAAAAHAAMADwAAAAAAAAAIAAMADwAAAAAAAAAJAAMADwAAAAAAAAAFAPr/DwAAAAAAAAADAP3/BwAAAAAAAAADAPz/BwAAAAAAAAACAP3/CAAAAAAAAAACAPz/CAAAAAAAAAAEAPz/CAAAAAAAAAAEAP3/IQAAAAAAAAAEAPv/CAAAAAAAAAAFAPv/DwAAAAAAAAAFAP3/DwAAAAAAAAAFAPz/DwAAAAAAAAAGAAQAFgAAAAAAAAAGAAMADwAAAAAAAAAQAAIABgAAAAAAAAAQAAMABgAAAAAAAAAPAAIABgAAAAAAAAAPAAMABgAAAAAAAAAPAAQABgAAAAAAAAAQAAQABgAAAAAAAAAQAAAABgAAAAAAAAAQAP//BgAAAAAAAAAPAAAABgAAAAAAAAAPAP//BgAAAAAAAAAPAP7/BgAAAAAAAAAOAAIADwAAAAAAAAAOAAMADwAAAAAAAAAOAAQADwAAAAAAAAAOAAUADwAAAAAAAAAOAAYADwAAAAAAAAAOAAAADwAAAAAAAAAOAP//DwAAAAAAAAAOAP7/DwAAAAAAAAAOAP3/DwAAAAAAAAAPAAUABgAAAAAAAAAAAAMABgAAAAAAAAD//wIABgAAAAAAAAAGAAYAFgAAAAAAABAIAAQAFgAAAAAAAAAIAAYAFgAAAAAAABAIAAgAFgAAAAAAAAAHAAUAFAAAAAAAAAAHAAcAFAAAAAAAAAAGAP3/DQAAAAAAAAAIAPv/DQAAAAAAAAAHAPz/FAAAAAAAAAALAAkACAAAAAAAAAALAAgAIgAAAAAAAAALAAcAJQAAAAAAAAALAAYAIgAAAAAAAAALAAUACAAAAAAAAAALAAQACAAAAAAAAAALAAMACAAAAAAAAAAFAAYADwAAAAAAAAD+////BgAAAAAAAAAHAAQADgAAAAAAABAIAP3/FwAAAAAAAAAGAPv/FwAAAAAAAAA=")
 
-[node name="TopHud" type="HBoxContainer" parent="." unique_id=1419581762]
+[node name="TopHud" type="Control" parent="." unique_id=1419581762]
 z_index = 3
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 24.0
-offset_top = 20.0
+offset_top = 10.0
 offset_right = -24.0
-offset_bottom = 64.0
+offset_bottom = 110.0
 grow_horizontal = 2
+
+[node name="StageNameBackground" type="TextureRect" parent="TopHud" unique_id=1107397529]
+layout_mode = 0
+offset_right = 366.0
+offset_bottom = 92.0
+mouse_filter = 2
+texture = ExtResource("3_stage_name")
+expand_mode = 1
 
 [node name="StageTitle" type="Label" parent="TopHud" unique_id=843748469]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
+layout_mode = 0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 348.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
 text = "Stage 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="StageTimerLabel" type="Label" parent="TopHud" unique_id=2087827063]
 unique_name_in_owner = true
-layout_mode = 2
+visible = false
+layout_mode = 0
+offset_left = 400.0
+offset_top = 22.0
+offset_right = 900.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 24
 text = "Stage time: 180"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreBackground" type="TextureRect" parent="TopHud" unique_id=1839419201]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -207.0
+offset_top = 12.0
+offset_bottom = 83.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("4_score_background")
+expand_mode = 1
 
 [node name="StageScoreLabel" type="Label" parent="TopHud" unique_id=921640087]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Points: 0"
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -195.0
+offset_top = 44.0
+offset_right = -12.0
+offset_bottom = 71.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 1
 
-[node name="StarLabel" type="Label" parent="TopHud" unique_id=2055192445]
+[node name="StarIcon1" type="TextureRect" parent="TopHud" unique_id=2051520307]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Stars: 0"
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -141.0
+offset_top = 16.0
+offset_right = -119.0
+offset_bottom = 38.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("8_star_inactive")
+expand_mode = 1
+
+[node name="StarIcon2" type="TextureRect" parent="TopHud" unique_id=1364269206]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_top = 16.0
+offset_right = -92.0
+offset_bottom = 38.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("8_star_inactive")
+expand_mode = 1
+
+[node name="StarIcon3" type="TextureRect" parent="TopHud" unique_id=636022691]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -87.0
+offset_top = 16.0
+offset_right = -65.0
+offset_bottom = 38.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("8_star_inactive")
+expand_mode = 1
+
+[node name="StageTimeBackground" type="TextureRect" parent="." unique_id=1868524086]
+z_index = 3
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -135.0
+offset_top = 100.0
+offset_right = -24.0
+offset_bottom = 410.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("5_time_background")
+expand_mode = 1
+
+[node name="StageTimeProgress" type="TextureProgressBar" parent="." unique_id=1119174047]
+unique_name_in_owner = true
+z_index = 4
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_top = 116.0
+offset_right = -65.0
+offset_bottom = 328.0
+grow_horizontal = 0
+fill_mode = 3
+texture_progress = ExtResource("6_time_progress")
 
 [node name="BubbleLayer" type="Control" parent="." unique_id=251497335]
 unique_name_in_owner = true
@@ -89,19 +204,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -130.0
-offset_right = 180.0
-offset_bottom = 130.0
+offset_left = -230.0
+offset_top = -175.0
+offset_right = 230.0
+offset_bottom = 175.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_activity_popup")
 
 [node name="Margin" type="MarginContainer" parent="ActivityPopup" unique_id=1073540287]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 40
 
 [node name="VBox" type="VBoxContainer" parent="ActivityPopup/Margin" unique_id=408183129]
 layout_mode = 2
@@ -109,10 +225,21 @@ theme_override_constants/separation = 12
 
 [node name="PopupTitle" type="Label" parent="ActivityPopup/Margin/VBox" unique_id=1426092132]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 text = "Activity"
 horizontal_alignment = 1
+
+[node name="PopupIllustration" type="TextureRect" parent="ActivityPopup/Margin/VBox" unique_id=767173994]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("10_popup_activity")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PopupObjective" type="Label" parent="ActivityPopup/Margin/VBox" unique_id=1816037924]
 unique_name_in_owner = true
