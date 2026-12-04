@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://5liep5thr35q"]
 
 [ext_resource type="FontFile" uid="uid://x11uqpwqub1y" path="res://assets/fonts/Feather Bold.ttf" id="1_feather_bold"]
+[ext_resource type="Texture2D" path="res://assets/art/UI/Win_Lose_UI/Button.png" id="2_button"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0sbc"]
 content_margin_left = 4.0
@@ -88,6 +89,41 @@ border_color = Color(0.282353, 0.231067, 0.227161, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button_normal"]
+texture = ExtResource("2_button")
+texture_margin_left = 42.0
+texture_margin_top = 15.0
+texture_margin_right = 42.0
+texture_margin_bottom = 15.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button_hover"]
+texture = ExtResource("2_button")
+texture_margin_left = 42.0
+texture_margin_top = 15.0
+texture_margin_right = 42.0
+texture_margin_bottom = 15.0
+modulate_color = Color(1.0, 0.92, 0.76, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button_pressed"]
+texture = ExtResource("2_button")
+texture_margin_left = 42.0
+texture_margin_top = 15.0
+texture_margin_right = 42.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.9, 0.78, 0.62, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button_disabled"]
+texture = ExtResource("2_button")
+texture_margin_left = 42.0
+texture_margin_top = 15.0
+texture_margin_right = 42.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.72, 0.72, 0.72, 1.0)
+
 [resource]
 default_font = ExtResource("1_feather_bold")
 default_font_size = 18
@@ -95,9 +131,10 @@ Button/colors/font_color = Color(0.282353, 0.231067, 0.227161, 1)
 Button/colors/font_disabled_color = Color(0.466529, 0.360525, 0.333165, 1)
 Button/colors/font_hover_color = Color(0.133364, 0.133364, 0.133364, 1)
 Button/colors/font_pressed_color = Color(0.133364, 0.133364, 0.133364, 1)
-Button/styles/hover = SubResource("StyleBoxFlat_g0sbc")
-Button/styles/normal = SubResource("StyleBoxFlat_krvwn")
-Button/styles/pressed = SubResource("StyleBoxFlat_gfyr3")
+Button/styles/disabled = SubResource("StyleBoxTexture_button_disabled")
+Button/styles/hover = SubResource("StyleBoxTexture_button_hover")
+Button/styles/normal = SubResource("StyleBoxTexture_button_normal")
+Button/styles/pressed = SubResource("StyleBoxTexture_button_pressed")
 Label/colors/font_color = Color(0.282353, 0.231067, 0.227161, 1)
 Panel/styles/panel = SubResource("StyleBoxFlat_tytr8")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_tytr8")
