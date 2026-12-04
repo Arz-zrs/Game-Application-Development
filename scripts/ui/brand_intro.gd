@@ -2,6 +2,14 @@ extends "res://addons/maaacks_game_template/base/nodes/opening/opening.gd"
 
 var transition_started: bool = false
 
+func _ready() -> void:
+	var intro_video: VideoStreamPlayer = $IntroVideo
+	var scene_loader_node = get_tree().root.get_node_or_null(^"SceneLoader")
+	if scene_loader_node:
+		scene_loader_node.load_scene(get_next_scene_path(), true)
+	intro_video.finished.connect(_load_next_scene)
+	intro_video.play()
+
 func _load_next_scene() -> void:
 	if transition_started:
 		return

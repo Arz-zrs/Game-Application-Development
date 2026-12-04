@@ -3,7 +3,7 @@ extends Control
 signal mini_game_finished(result: int, remaining_time: float, correct_actions: int, errors: int)
 signal mini_game_closed
 
-@export var activity_duration: float = 40.0
+@export var activity_duration: float = 30.0
 @export var max_errors: int = 3
 
 const ORGANIC: int = 0

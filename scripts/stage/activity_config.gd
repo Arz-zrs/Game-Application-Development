@@ -13,7 +13,7 @@ enum MiniGameType {
 @export var title: String
 @export var mini_game_type: MiniGameType
 @export var bubble_duration: float = 40.0
-@export var mini_game_duration: float = 20.0
+@export var mini_game_duration: float = 30.0
 @export var max_errors: int = 0
 @export var great_points: int = 100
 @export var awesome_points: int = 150

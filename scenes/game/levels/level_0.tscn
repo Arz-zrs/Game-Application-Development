@@ -7,9 +7,11 @@
 [node name="Level0Tutorial" unique_id=990627186 instance=ExtResource("1_level_1")]
 next_level_path = "res://scenes/game/levels/level_1.tscn"
 
-[node name="TutorialOverlay" type="Control" parent="." index="5" unique_id=1645984298]
+[node name="TutorialOverlay" type="Control" parent="." index="9" unique_id=1645984298]
 visible = false
-z_index = 2
+z_index = 20
+z_as_relative = false
+mouse_filter = 0
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,9 +26,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 0.72)
 
 [node name="TutorialPanel" type="Control" parent="TutorialOverlay" index="1" unique_id=588384259]
+mouse_filter = 1
 layout_mode = 1
 anchors_preset = 12
 anchor_left = 0.5
@@ -57,6 +61,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 124
@@ -64,10 +69,12 @@ theme_override_constants/margin_bottom = 18
 
 [node name="VBox" type="VBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin" index="0" unique_id=1209018617]
 layout_mode = 2
+mouse_filter = 1
 theme_override_constants/separation = 8
 
 [node name="TutorialTitle" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="0" unique_id=1142343579]
 layout_mode = 2
+mouse_filter = 2
 custom_minimum_size = Vector2(0, 36)
 theme_override_font_sizes/font_size = 26
 text = "Welcome to Tidy Trails"
@@ -75,6 +82,7 @@ horizontal_alignment = 1
 
 [node name="TutorialBody" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="1" unique_id=933450012]
 layout_mode = 2
+mouse_filter = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 17
 text = "Tutorial instructions"
@@ -83,6 +91,7 @@ autowrap_mode = 3
 
 [node name="TutorialStepLabel" type="Label" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="2" unique_id=1071569567]
 layout_mode = 2
+mouse_filter = 2
 custom_minimum_size = Vector2(0, 24)
 text = "Step 1 of 6"
 horizontal_alignment = 1
@@ -90,21 +99,31 @@ horizontal_alignment = 1
 [node name="Buttons" type="HBoxContainer" parent="TutorialOverlay/TutorialPanel/Margin/VBox" index="3" unique_id=2126948770]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 42)
+mouse_filter = 1
 theme_override_constants/separation = 12
 
 [node name="TutorialSkipButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="0" unique_id=1494392779]
 layout_mode = 2
+mouse_filter = 0
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(150, 48)
+theme_override_font_sizes/font_size = 18
 text = "Skip"
 
 [node name="TutorialPreviousButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="1" unique_id=36512416]
 layout_mode = 2
+mouse_filter = 0
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(150, 48)
+theme_override_font_sizes/font_size = 18
 text = "Previous"
 
 [node name="TutorialNextButton" type="Button" parent="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons" index="2" unique_id=198981992]
 layout_mode = 2
+mouse_filter = 0
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(150, 48)
+theme_override_font_sizes/font_size = 18
 text = "Next"
 
 [node name="TutorialProfile" type="TextureRect" parent="TutorialOverlay" index="2"]
@@ -119,32 +138,33 @@ offset_top = -442.0
 offset_right = 379.0
 offset_bottom = -301.0
 grow_horizontal = 2
+mouse_filter = 2
 texture = ExtResource("3_tutorial_profile")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SkipTutorialButton" type="Button" parent="." index="9" unique_id=1098670515]
-z_index = 3
+[node name="SkipTutorialButton" type="Button" parent="." index="10" unique_id=1098670515]
+z_index = 21
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -672.0
 offset_top = 22.0
-offset_right = -496.0
+offset_right = -456.0
 offset_bottom = 64.0
+custom_minimum_size = Vector2(216, 42)
 grow_horizontal = 0
 text = "Skip Tutorial"
 
-[node name="SkipTutorialConfirmation" type="ConfirmationDialog" parent="." index="10" unique_id=1039991137]
+[node name="SkipTutorialConfirmation" type="ConfirmationDialog" parent="." index="11" unique_id=1039991137]
 oversampling_override = 1.0
 title = "Skip Tutorial"
-size = Vector2i(332, 100)
+size = Vector2i(420, 160)
+always_on_top = true
+exclusive = true
+cancel_button_text = "Cancel"
 ok_button_text = "Skip"
 dialog_text = "Skip the tutorial and continue to Level 1?"
 
-[connection signal="pressed" from="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialSkipButton" to="." method="_on_tutorial_skip_pressed"]
-[connection signal="pressed" from="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialPreviousButton" to="." method="_on_tutorial_previous_pressed"]
-[connection signal="pressed" from="TutorialOverlay/TutorialPanel/Margin/VBox/Buttons/TutorialNextButton" to="." method="_on_tutorial_next_pressed"]
 [connection signal="pressed" from="SkipTutorialButton" to="." method="_on_skip_tutorial_pressed"]
-[connection signal="confirmed" from="SkipTutorialConfirmation" to="." method="_on_skip_tutorial_confirmed"]
